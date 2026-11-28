@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Vibe Baggy Joggers in cream and pastel lavender fleece">
+  <defs>
+    <linearGradient id="bgJ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7FA"/>
+      <stop offset="100%" stop-color="#EFE3F7"/>
+    </linearGradient>
+    <linearGradient id="fleece" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F1F7"/>
+      <stop offset="50%" stop-color="#EADCF2"/>
+      <stop offset="100%" stop-color="#DEC6EB"/>
+    </linearGradient>
+    <filter id="shadowJ" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A0F1F" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgJ)"/>
+  <circle cx="400" cy="400" r="290" fill="#C9A0DC" opacity="0.16"/>
+  <g filter="url(#shadowJ)">
+    <!-- Waistband -->
+    <rect x="260" y="120" width="280" height="58" rx="16" fill="#DEC6EB" stroke="#1A0F1F" stroke-width="4"/>
+    <!-- Left & Right wide baggy legs -->
+    <path d="M262 174 L196 675 Q265 692 342 678 L394 345 L406 345 L458 678 Q535 692 604 675 L538 174 Z"
+          fill="url(#fleece)" stroke="#1A0F1F" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Waistband rib lines -->
+    <line x1="265" y1="142" x2="535" y2="142" stroke="#1A0F1F" stroke-width="2" opacity="0.3"/>
+    <line x1="265" y1="158" x2="535" y2="158" stroke="#1A0F1F" stroke-width="2" opacity="0.3"/>
+    <!-- Drawcords -->
+    <path d="M385 150 Q368 215 376 268" fill="none" stroke="#1A0F1F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M415 150 Q432 215 424 268" fill="none" stroke="#1A0F1F" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="376" cy="272" r="6" fill="#F7B5D2" stroke="#1A0F1F" stroke-width="2"/>
+    <circle cx="424" cy="272" r="6" fill="#F7B5D2" stroke="#1A0F1F" stroke-width="2"/>
+    <!-- Side seam & pocket detail -->
+    <path d="M264 210 Q296 250 282 315" fill="none" stroke="#9B5DE5" stroke-width="3" opacity="0.6"/>
+    <path d="M536 210 Q504 250 518 315" fill="none" stroke="#9B5DE5" stroke-width="3" opacity="0.6"/>
+    <!-- Embroidered Crown Crest near left pocket -->
+    <path d="M292 268 L286 242 L302 254 L314 236 L326 254 L342 242 L336 268 Z"
+          fill="#1A0F1F" stroke="#F7B5D2" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Subtle fabric drape folds -->
+    <path d="M320 350 Q310 510 295 660" fill="none" stroke="#B78AD0" stroke-width="3" opacity="0.45"/>
+    <path d="M480 350 Q490 510 505 660" fill="none" stroke="#B78AD0" stroke-width="3" opacity="0.45"/>
+  </g>
+</svg>

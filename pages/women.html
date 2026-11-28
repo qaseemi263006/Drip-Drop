@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women's Drop — Streetwear Collection | Drip Drop</title>
+  <meta name="description" content="Shop Drip Drop Women's Streetwear Collection — oversized hoodies, Y2K crop tees, parachute cargos, and signature accessories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/women.css">
+</head>
+<body class="women-theme">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="announcement-bar" role="region" aria-label="Store promotion">
+      ✦ Free Shipping on Orders Over <strong>Rs. 500</strong> ✦ Use Code <strong>DRIP15</strong> for 15% Off
+    </div>
+
+    <nav class="women-subnav" aria-label="Women's section navigation">
+      <div class="women-subnav-inner">
+        <div class="women-subnav-links">
+          <a class="subnav-pill is-active" href="women.html" aria-current="page">Women's Drop</a>
+          <a class="subnav-pill" href="product-detail.html">Product Detail &amp; Fit Guide</a>
+          <a class="subnav-pill" href="lookbook.html">Lookbook &amp; Outfit Builder</a>
+        </div>
+        <div class="women-subnav-utils">
+          <button type="button" class="wishlist-pill-btn" id="dd-subnav-wishlist-btn">
+            <span>♡ Wishlist</span>
+            <span class="wishlist-count-pill" data-wishlist-count>0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="women-hero" aria-labelledby="women-hero-heading">
+      <div class="women-container women-hero-grid">
+        <div>
+          <span class="hero-eyebrow">New Season · Wear the Vibe</span>
+          <h1 class="graffiti-title" id="women-hero-heading">WOMEN'S DROP</h1>
+          <p class="women-hero-lead">
+            Oversized graffiti fleece, Y2K baby tees, and wide-leg parachute cargos crafted in lavender, pink, cream, and obsidian black.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-pink-dd" href="#women-catalog">Explore the Drop</a>
+            <a class="btn-outline-dd" href="lookbook.html">Build a 15% Off Outfit</a>
+          </div>
+          <div class="hero-promo-chip">
+            <span>Drop Perk:</span>
+            <code>DRIP15</code>
+            <span>takes 15% off on Product Detail</span>
+          </div>
+        </div>
+
+        <aside class="hero-spotlight-card" aria-label="Featured drop spotlight">
+          <img class="hero-spotlight-img"
+               src="../images/women-grafitti-hoodie.jpg"
+               alt="Oversized black Grafitti Hoodie with lavender and pink Drip Drop street-art print">
+          <div class="hero-spotlight-meta">
+            <span>Featured Piece</span>
+            <h2>Grafitti Hoodie</h2>
+            <p>420 GSM French terry · Rs. 3,799</p>
+            <a class="hero-spotlight-link" href="product-detail.html?id=grafitti-hoodie">
+              View Fit Guide &amp; Details →
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="women-catalog" aria-labelledby="catalog-heading">
+      <div class="women-container">
+        <div class="section-heading-row">
+          <div>
+            <h2 class="graffiti-title" id="catalog-heading">THE COLLECTION</h2>
+          </div>
+          <p class="results-count" id="women-results-count" aria-live="polite">Showing 8 of 8 pieces</p>
+        </div>
+
+        <div class="catalog-toolbar" role="region" aria-label="Filter, search, and sort products">
+          <div class="toolbar-top-row">
+            <div class="filter-pills" role="group" aria-label="Filter by category">
+              <button type="button" class="filter-pill is-active" data-filter-category="All">All</button>
+              <button type="button" class="filter-pill" data-filter-category="Hoodies">Hoodies</button>
+              <button type="button" class="filter-pill" data-filter-category="Crop Tees">Crop Tees</button>
+              <button type="button" class="filter-pill" data-filter-category="Cargo Pants">Cargo Pants</button>
+              <button type="button" class="filter-pill" data-filter-category="Accessories">Accessories</button>
+            </div>
+          </div>
+
+          <div class="toolbar-search-sort">
+            <div class="catalog-search-wrap">
+              <label class="sr-only" for="women-search-input">Search women's streetwear</label>
+              <svg class="catalog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input class="catalog-search-input"
+                     id="women-search-input"
+                     type="search"
+                     placeholder="Search Grafitti Hoodie, Cyber Bow, Parachute Cargos...">
+            </div>
+
+            <div class="sort-group">
+              <label for="women-sort-select">Sort by:</label>
+              <select class="dd-select" id="women-sort-select">
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="women-product-grid" aria-live="polite"></div>
+
+        <div class="empty-state-box" id="women-empty-state" hidden>
+          <h3 class="graffiti-title">No matching items found</h3>
+          <p>Try clearing your search keyword or switching back to all Women's Drop categories.</p>
+          <button type="button" class="btn-primary-dd" id="women-reset-filters-btn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/women.js"></script>
+</body>
+</html>
