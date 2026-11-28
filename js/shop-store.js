@@ -14,6 +14,13 @@
     ORDERS: "dripdrop_orders",
   };
 
+  // Provisional shipping pricing values — update here to adjust Cart & Checkout totals
+  const PRICING_CONFIG = {
+    STANDARD_SHIPPING_FEE: 250,
+    FREE_SHIPPING_THRESHOLD: 5000,
+    MAX_ITEM_QUANTITY: 99,
+  };
+
   function getBasePrefix() {
     const explicitBase = document.documentElement.dataset.basePath;
     if (explicitBase) {
@@ -128,18 +135,126 @@
 
     if (existing) {
       const currentQty = Number(existing.quantity) || 1;
-      existing.quantity = Math.min(99, currentQty + qtyToAdd);
+      existing.quantity = Math.min(PRICING_CONFIG.MAX_ITEM_QUANTITY, currentQty + qtyToAdd);
     } else {
       cart.push({
         id: targetId,
         name: String(product.name || "Drip Drop Item"),
         price: Number(product.price) || 0,
         image: String(product.image || ""),
-        quantity: Math.min(99, qtyToAdd),
+        quantity: Math.min(PRICING_CONFIG.MAX_ITEM_QUANTITY, qtyToAdd),
       });
     }
 
     return saveCart(cart);
+  }
+
+  function updateCartItemQuantity(productId, quantity) {
+    const targetId = String(productId);
+    const parsedQty = Math.floor(Number(quantity));
+    const safeQty = Number.isFinite(parsedQty)
+      ? Math.max(1, Math.min(PRICING_CONFIG.MAX_ITEM_QUANTITY, parsedQty))
+      : 1;
+
+    const cart = readCart();
+    const target = cart.find(function (item) {
+      return String(item.id) === targetId;
+    });
+
+    if (!target) return cart;
+    target.quantity = safeQty;
+    return saveCart(cart);
+  }
+
+  function removeFromCart(productId) {
+    const targetId = String(productId);
+    const updated = readCart().filter(function (item) {
+      return String(item.id) !== targetId;
+    });
+    return saveCart(updated);
+  }
+
+  function clearCart() {
+    return saveCart([]);
+  }
+
+  function moveCartItemToWishlist(productId) {
+    const targetId = String(productId);
+    const cart = readCart();
+    const target = cart.find(function (item) {
+      return String(item.id) === targetId;
+    });
+
+    if (!target) {
+      return {
+        movedItem: null,
+        addedToWishlist: false,
+        cart: cart,
+        wishlist: readWishlist(),
+      };
+    }
+
+    const wishlistResult = addToWishlist(target);
+    const updatedCart = removeFromCart(targetId);
+
+    return {
+      movedItem: target,
+      addedToWishlist: wishlistResult.added,
+      cart: updatedCart,
+      wishlist: wishlistResult.items,
+    };
+  }
+
+  function calculateCartTotals(items, options) {
+    const list = Array.isArray(items) ? items : readCart();
+    const opts = options && typeof options === "object" ? options : {};
+
+    const standardShippingFee =
+      opts.shippingFee !== undefined && Number.isFinite(Number(opts.shippingFee))
+        ? Math.max(0, Number(opts.shippingFee))
+        : PRICING_CONFIG.STANDARD_SHIPPING_FEE;
+
+    const freeShippingThreshold =
+      opts.freeShippingThreshold !== undefined &&
+      Number.isFinite(Number(opts.freeShippingThreshold))
+        ? Math.max(0, Number(opts.freeShippingThreshold))
+        : PRICING_CONFIG.FREE_SHIPPING_THRESHOLD;
+
+    let itemCount = 0;
+    let subtotal = 0;
+
+    list.forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+      const rawQty =
+        item.quantity === undefined || item.quantity === null || item.quantity === ""
+          ? 1
+          : Number(item.quantity);
+      const qty = Number.isFinite(rawQty) && rawQty > 0 ? Math.floor(rawQty) : 0;
+      const price = Number.isFinite(Number(item.price)) && Number(item.price) >= 0
+        ? Number(item.price)
+        : 0;
+
+      itemCount += qty;
+      subtotal += price * qty;
+    });
+
+    const isFreeShipping = itemCount > 0 && subtotal >= freeShippingThreshold;
+    const shipping = itemCount === 0 || isFreeShipping ? 0 : standardShippingFee;
+    const amountToFreeShipping =
+      itemCount > 0 && subtotal < freeShippingThreshold
+        ? freeShippingThreshold - subtotal
+        : 0;
+
+    return {
+      itemCount: itemCount,
+      subtotal: subtotal,
+      shipping: shipping,
+      total: subtotal + shipping,
+      standardShippingFee: standardShippingFee,
+      freeShippingThreshold: freeShippingThreshold,
+      isFreeShipping: isFreeShipping,
+      amountToFreeShipping: amountToFreeShipping,
+    };
   }
 
   function readWishlist() {
@@ -249,6 +364,7 @@
 
   window.DripDropStore = {
     STORAGE_KEYS: STORAGE_KEYS,
+    PRICING_CONFIG: PRICING_CONFIG,
     resolveAssetPath: resolveAssetPath,
     formatPrice: formatPrice,
     escapeHtml: escapeHtml,
@@ -256,6 +372,11 @@
     saveCart: saveCart,
     getCartCount: getCartCount,
     addToCart: addToCart,
+    updateCartItemQuantity: updateCartItemQuantity,
+    removeFromCart: removeFromCart,
+    clearCart: clearCart,
+    moveCartItemToWishlist: moveCartItemToWishlist,
+    calculateCartTotals: calculateCartTotals,
     readWishlist: readWishlist,
     saveWishlist: saveWishlist,
     addToWishlist: addToWishlist,
