@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drip Drop | Wear the Vibe — Streetwear &amp; Lifestyle</title>
+  <meta name="description" content="Drip Drop streetwear and lifestyle store. Shop hoodies, tees, fragrances, and accessories — Wear the Vibe.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ========================================================================
+       Home Page Styles (Matched to Approved Drip Drop Wireframe)
+       ======================================================================== */
+
+    .home-main {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(147, 51, 234, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(168, 85, 247, 0.22) 0%, transparent 26%),
+        radial-gradient(circle at 0% 45%, rgba(147, 51, 234, 0.14) 0%, transparent 24%),
+        radial-gradient(circle at 100% 60%, rgba(168, 85, 247, 0.16) 0%, transparent 26%),
+        var(--dd-lavender);
+      padding-bottom: 2.5rem;
+    }
+
+    .home-container {
+      max-width: var(--dd-max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ------------------------------------------------------------------------
+       Hero Section
+       ------------------------------------------------------------------------ */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      padding: 2.25rem 0 2rem;
+    }
+
+    .hero-blob {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .hero-blob--left {
+      top: -40px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+      background: radial-gradient(circle at 30% 30%, var(--dd-purple-bright), var(--dd-purple));
+      filter: blur(2px);
+    }
+
+    .hero-blob--right {
+      top: -30px;
+      right: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%;
+      background: radial-gradient(circle at 70% 30%, var(--dd-purple-bright), var(--dd-purple));
+      filter: blur(2px);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--dd-black);
+    }
+
+    .hero-underline {
+      width: min(320px, 78%);
+      height: 6px;
+      margin: 0.85rem 0 1.4rem;
+      border-radius: var(--dd-radius);
+      background: linear-gradient(90deg, var(--dd-purple-deep), var(--dd-purple-bright), var(--dd-purple));
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.5rem;
+      max-width: 440px;
+      font-size: 1.02rem;
+      color: #2d2440;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 2.1rem;
+      border-radius: var(--dd-radius);
+      border: 2px solid var(--dd-black);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(107, 33, 168, 0.28);
+      transition: transform var(--dd-transition), filter var(--dd-transition), box-shadow var(--dd-transition);
+    }
+
+    .hero-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(107, 33, 168, 0.36);
+    }
+
+    .hero-media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-burst-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      color: var(--dd-purple);
+      opacity: 0.85;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      z-index: 1;
+      width: min(390px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid rgba(13, 13, 18, 0.16);
+      background-color: var(--dd-lavender);
+      box-shadow: 0 16px 36px rgba(13, 13, 18, 0.16);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ------------------------------------------------------------------------
+       Section Pill Headings
+       ------------------------------------------------------------------------ */
+    .home-section {
+      padding: 1.6rem 0;
+    }
+
+    .section-pill-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-pill-heading {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 2rem;
+      border-radius: var(--dd-radius);
+      border: 2px solid var(--dd-black);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.22);
+    }
+
+    /* ------------------------------------------------------------------------
+       Shop by Category (4 Columns Desktop, 2x2 Mobile)
+       ------------------------------------------------------------------------ */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1.35rem 1rem;
+      border-radius: 18px;
+      border: 2px solid var(--dd-black-soft);
+      background: linear-gradient(180deg, var(--dd-lavender-light), #e5d2ff);
+      color: var(--dd-text-dark);
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(13, 13, 18, 0.08);
+      transition: transform var(--dd-transition), border-color var(--dd-transition), box-shadow var(--dd-transition), background var(--dd-transition);
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--dd-purple);
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.2);
+    }
+
+    .category-card.is-selected {
+      border-color: var(--dd-purple);
+      background: linear-gradient(180deg, #ffffff, #e8d5ff);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.35), 0 8px 20px rgba(147, 51, 234, 0.22);
+    }
+
+    .category-icon {
+      width: 58px;
+      height: 58px;
+      color: var(--dd-black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dd-transition), color var(--dd-transition);
+    }
+
+    .category-card:hover .category-icon,
+    .category-card.is-selected .category-icon {
+      color: var(--dd-purple-deep);
+      transform: scale(1.06);
+    }
+
+    .category-icon svg {
+      width: 54px;
+      height: 54px;
+    }
+
+    .category-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* ------------------------------------------------------------------------
+       Filter / Search Status Bar
+       ------------------------------------------------------------------------ */
+    .filter-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0 auto 1.2rem;
+      padding: 0.6rem 1rem;
+      max-width: 680px;
+      border-radius: 14px;
+      background-color: var(--dd-lavender-light);
+      border: 1px solid rgba(147, 51, 234, 0.35);
+      color: var(--dd-text-dark);
+      font-size: 0.94rem;
+    }
+
+    .filter-status-bar[hidden] {
+      display: none;
+    }
+
+    .filter-reset-btn {
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--dd-radius);
+      border: 1px solid var(--dd-purple);
+      background-color: var(--dd-black);
+      color: var(--dd-white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dd-transition);
+    }
+
+    .filter-reset-btn:hover {
+      background-color: var(--dd-purple);
+    }
+
+    /* ------------------------------------------------------------------------
+       New Arrivals Grid (3 Products)
+       ------------------------------------------------------------------------ */
+    .arrivals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 2px solid var(--dd-black-soft);
+      background-color: var(--dd-lavender-light);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(13, 13, 18, 0.1);
+      transition: transform var(--dd-transition), border-color var(--dd-transition), box-shadow var(--dd-transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--dd-purple);
+      box-shadow: 0 12px 26px rgba(107, 33, 168, 0.22);
+    }
+
+    .product-media {
+      position: relative;
+      background-color: var(--dd-lavender-light);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(20, 17, 29, 0.1);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--dd-radius);
+      background-color: var(--dd-black);
+      color: var(--dd-lavender);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .product-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+      background: linear-gradient(180deg, var(--dd-lavender-light), #e9d9ff);
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--dd-black);
+    }
+
+    .product-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #463a61;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .product-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--dd-purple-deep);
+    }
+
+    .add-cart-btn {
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--dd-radius);
+      border: 1.5px solid var(--dd-black);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter var(--dd-transition), transform var(--dd-transition);
+    }
+
+    .add-cart-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .add-cart-btn.is-added {
+      background: var(--dd-black);
+      border-color: var(--dd-purple-bright);
+      color: var(--dd-lavender);
+    }
+
+    .empty-arrivals {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      border-radius: 18px;
+      border: 2px dashed rgba(147, 51, 234, 0.5);
+      background-color: var(--dd-lavender-light);
+      color: var(--dd-text-dark);
+    }
+
+    .empty-arrivals p {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+    }
+
+    /* Live toast notification for Add to Cart */
+    .cart-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1100;
+      padding: 0.75rem 1.15rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--dd-purple-bright);
+      background-color: var(--dd-black);
+      color: var(--dd-white);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(13, 13, 18, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cart-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* AI Image Disclosure */
+    .ai-disclosure {
+      margin: 1.5rem auto 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #3f3356;
+    }
+
+    /* ------------------------------------------------------------------------
+       Responsive Breakpoints
+       ------------------------------------------------------------------------ */
+    @media (max-width: 900px) {
+      .hero-grid {
+        gap: 1.25rem;
+      }
+
+      .arrivals-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 1.5rem 0 1.25rem;
+      }
+
+      /* Match the mobile wireframe: heading + button left, hoodie right */
+      .hero-grid {
+        grid-template-columns: 1fr 0.95fr;
+        gap: 0.9rem;
+      }
+
+      .hero-title {
+        font-size: clamp(1.65rem, 6.5vw, 2.35rem);
+      }
+
+      .hero-underline {
+        width: 85%;
+        height: 4px;
+        margin: 0.55rem 0 0.9rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-cta-btn {
+        padding: 0.62rem 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      .hero-image-frame {
+        border-radius: 18px;
+      }
+
+      /* Match the mobile wireframe: 2x2 category grid */
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+
+      .category-card {
+        padding: 1.05rem 0.75rem;
+      }
+
+      .category-icon svg {
+        width: 46px;
+        height: 46px;
+      }
+
+      .arrivals-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-image-frame {
+        max-width: 260px;
+      }
+
+      .cart-toast {
+        left: 1rem;
+        right: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="home-main" id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-blob hero-blob--left" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob--right" aria-hidden="true"></div>
+
+      <div class="home-container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title" id="hero-heading">Wear the<br>Vibe.</h1>
+          <div class="hero-underline" aria-hidden="true"></div>
+          <p class="hero-subtitle">Bold streetwear &amp; signature lifestyle drops crafted for everyday confidence.</p>
+          <a class="hero-cta-btn" href="#new-arrivals">
+            <span>Shop Now</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="hero-media">
+          <svg class="hero-burst-svg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+            <line x1="28" y1="125" x2="54" y2="145" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <line x1="16" y1="185" x2="46" y2="188" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <line x1="28" y1="245" x2="54" y2="230" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <line x1="392" y1="125" x2="366" y2="145" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <line x1="404" y1="185" x2="374" y2="188" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <line x1="392" y1="245" x2="366" y2="230" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <div class="hero-image-frame">
+            <img src="images/hero-hoodie.jpg"
+                 alt="Black Drip Drop streetwear hoodie featuring the white and lavender crown logo on the chest">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category Section -->
+    <section class="home-section" id="categories" aria-labelledby="categories-heading">
+      <div class="home-container">
+        <div class="section-pill-wrap">
+          <h2 class="section-pill-heading" id="categories-heading">Shop by Category</h2>
+        </div>
+
+        <div class="category-grid" role="group" aria-label="Product categories">
+          <button type="button" class="category-card" data-category="Men" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M21 10L10 17L15 28L21 25V54H43V25L49 28L54 17L43 10C40.5 14 36.5 16 32 16C27.5 16 23.5 14 21 10Z"/>
+              </svg>
+            </span>
+            <span class="category-name">Men</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Women" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M24 10L21 20L24 27L16 52H48L40 27L43 20L40 10L35 16C33 17.5 31 17.5 29 16L24 10Z"/>
+              </svg>
+            </span>
+            <span class="category-name">Women</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Fragrances" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <rect x="26" y="8" width="12" height="7" rx="2"/>
+                <rect x="28" y="15" width="8" height="5"/>
+                <rect x="18" y="20" width="28" height="34" rx="6"/>
+                <circle cx="32" cy="37" r="4" fill="#eadcff"/>
+              </svg>
+            </span>
+            <span class="category-name">Fragrances</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Accessories" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M32 18C20 18 12 26 12 37H52C52 26 44 18 32 18Z"/>
+                <circle cx="32" cy="15.5" r="2.5"/>
+                <path d="M10 37H54C58 37 60 40 58 43C54 45 45 45 36 45H12C9 45 8 40 10 37Z"/>
+                <polygon points="32,24 34,29 39,29 35,32 36.5,37 32,34 27.5,37 29,32 25,29 30,29" fill="#eadcff"/>
+              </svg>
+            </span>
+            <span class="category-name">Accessories</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="home-section" id="new-arrivals" aria-labelledby="arrivals-heading">
+      <div class="home-container">
+        <div class="section-pill-wrap">
+          <h2 class="section-pill-heading" id="arrivals-heading">New Arrivals</h2>
+        </div>
+
+        <div class="filter-status-bar" id="dd-filter-status" hidden aria-live="polite">
+          <span id="dd-filter-text"></span>
+          <button type="button" class="filter-reset-btn" id="dd-filter-reset">Show All</button>
+        </div>
+
+        <div class="arrivals-grid" id="dd-arrivals-grid"></div>
+
+        <p class="ai-disclosure">Images on this website were generated using Antigravity AI image generation.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-toast" id="dd-cart-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const CART_STORAGE_KEY = "dripdrop_cart";
+
+      const NEW_ARRIVALS = [
+        {
+          id: "dd-essential-tee",
+          name: "Drip Drop Essential Black Tee",
+          category: "Men",
+          categories: ["Men", "Women"],
+          tag: "New Drop",
+          subtitle: "Heavyweight 240 GSM cotton · Relaxed fit",
+          price: 2499,
+          image: "images/product-tshirt.jpg",
+          alt: "Black oversized Drip Drop crew-neck T-shirt with white crown emblem on chest"
+        },
+        {
+          id: "dd-crown-hoodie",
+          name: "Crown Emblem Street Hoodie",
+          category: "Men",
+          categories: ["Men", "Women"],
+          tag: "Bestseller",
+          subtitle: "Fleece-lined black pullover · Purple tips",
+          price: 5499,
+          image: "images/product-hoodie.jpg",
+          alt: "Black Drip Drop pullover hoodie with white crown logo and vibrant purple drawstring tips"
+        },
+        {
+          id: "dd-crown-cap",
+          name: "Crown Signature Snapback Cap",
+          category: "Accessories",
+          categories: ["Accessories"],
+          tag: "Limited",
+          subtitle: "Structured cotton twill · Embroidered crown",
+          price: 1799,
+          image: "images/product-cap.jpg",
+          alt: "Matte black Drip Drop snapback cap featuring a white embroidered crown emblem"
+        }
+      ];
+
+      let activeCategory = "";
+      let activeSearch = "";
+      let toastTimer = null;
+
+      const gridEl = document.getElementById("dd-arrivals-grid");
+      const filterBarEl = document.getElementById("dd-filter-status");
+      const filterTextEl = document.getElementById("dd-filter-text");
+      const filterResetBtn = document.getElementById("dd-filter-reset");
+      const toastEl = document.getElementById("dd-cart-toast");
+      const categoryButtons = document.querySelectorAll(".category-card");
+
+      function formatPrice(amount) {
+        return "Rs. " + amount.toLocaleString("en-PK");
+      }
+
+      function readCart() {
+        try {
+          const raw = localStorage.getItem(CART_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 2400);
+      }
+
+      function addToCart(product, buttonEl) {
+        const cart = readCart();
+        const existing = cart.find(function (item) {
+          return item && item.id === product.id;
+        });
+
+        if (existing) {
+          const currentQty = Number(existing.quantity) || 1;
+          existing.quantity = currentQty + 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+          });
+        }
+
+        try {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch {
+          // Ignore storage restrictions
+        }
+
+        if (window.DripDropUI && typeof window.DripDropUI.updateCartBadge === "function") {
+          window.DripDropUI.updateCartBadge();
+        }
+
+        if (buttonEl) {
+          buttonEl.textContent = "Added";
+          buttonEl.classList.add("is-added");
+          setTimeout(function () {
+            buttonEl.textContent = "Add to Cart";
+            buttonEl.classList.remove("is-added");
+          }, 1100);
+        }
+
+        showToast(product.name + " added to cart.");
+      }
+
+      function getFilteredProducts() {
+        return NEW_ARRIVALS.filter(function (product) {
+          const matchesCategory = !activeCategory || product.categories.includes(activeCategory);
+          const query = activeSearch.toLowerCase();
+          const matchesSearch =
+            !query ||
+            product.name.toLowerCase().includes(query) ||
+            product.subtitle.toLowerCase().includes(query) ||
+            product.categories.some(function (cat) {
+              return cat.toLowerCase().includes(query);
+            });
+          return matchesCategory && matchesSearch;
+        });
+      }
+
+      function updateFilterStatus(filteredCount) {
+        if (!filterBarEl || !filterTextEl) return;
+
+        if (!activeCategory && !activeSearch) {
+          filterBarEl.hidden = true;
+          return;
+        }
+
+        const parts = [];
+        if (activeCategory) parts.push("Category: " + activeCategory);
+        if (activeSearch) parts.push('Search: "' + activeSearch + '"');
+
+        filterTextEl.textContent =
+          "Showing " + filteredCount + " item(s) (" + parts.join(" · ") + ")";
+        filterBarEl.hidden = false;
+      }
+
+      function renderProducts() {
+        if (!gridEl) return;
+        const products = getFilteredProducts();
+        updateFilterStatus(products.length);
+
+        if (products.length === 0) {
+          gridEl.innerHTML = `
+            <div class="empty-arrivals">
+              <p>${
+                activeCategory
+                  ? "New " + activeCategory + " drops are arriving soon! View all New Arrivals in the meantime."
+                  : 'No New Arrivals matched "' + activeSearch.replace(/"/g, "&quot;") + '".'
+              }</p>
+              <button type="button" class="filter-reset-btn" id="dd-empty-reset">Show All New Arrivals</button>
+            </div>
+          `;
+          const emptyReset = document.getElementById("dd-empty-reset");
+          if (emptyReset) {
+            emptyReset.addEventListener("click", resetFilters);
+          }
+          return;
+        }
+
+        gridEl.innerHTML = products
+          .map(function (product) {
+            return `
+              <article class="product-card">
+                <div class="product-media">
+                  <span class="product-tag">${product.tag}</span>
+                  <img src="${product.image}" alt="${product.alt}" loading="lazy">
+                </div>
+                <div class="product-body">
+                  <h3 class="product-title">${product.name}</h3>
+                  <p class="product-meta">${product.subtitle}</p>
+                  <div class="product-footer">
+                    <span class="product-price">${formatPrice(product.price)}</span>
+                    <button type="button" class="add-cart-btn" data-product-id="${product.id}">
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        gridEl.querySelectorAll(".add-cart-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const product = NEW_ARRIVALS.find(function (item) {
+              return item.id === btn.dataset.productId;
+            });
+            if (product) addToCart(product, btn);
+          });
+        });
+      }
+
+      function syncCategoryButtons() {
+        categoryButtons.forEach(function (btn) {
+          const isMatch = btn.dataset.category === activeCategory;
+          btn.classList.toggle("is-selected", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+      }
+
+      function resetFilters() {
+        activeCategory = "";
+        activeSearch = "";
+        syncCategoryButtons();
+        renderProducts();
+      }
+
+      categoryButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const chosen = btn.dataset.category || "";
+          activeCategory = activeCategory === chosen ? "" : chosen;
+          syncCategoryButtons();
+          renderProducts();
+
+          const arrivalsEl = document.getElementById("new-arrivals");
+          if (arrivalsEl && activeCategory) {
+            arrivalsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      if (filterResetBtn) {
+        filterResetBtn.addEventListener("click", resetFilters);
+      }
+
+      document.addEventListener("dripdrop:search", function (event) {
+        const query = event.detail && event.detail.query ? event.detail.query.trim() : "";
+        if (!query) return;
+
+        event.preventDefault();
+        activeSearch = query;
+        activeCategory = "";
+        syncCategoryButtons();
+        renderProducts();
+
+        const feedbackEl = document.getElementById("dd-search-feedback");
+        const count = getFilteredProducts().length;
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            count > 0
+              ? 'Found ' + count + ' New Arrival item(s) for "' + query + '".'
+              : 'No New Arrivals matched "' + query + '". Try "hoodie", "tee", or "cap".';
+        }
+
+        const arrivalsEl = document.getElementById("new-arrivals");
+        if (arrivalsEl) {
+          arrivalsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>
