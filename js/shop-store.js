@@ -17,8 +17,22 @@
   // Provisional shipping pricing values — update here to adjust Cart & Checkout totals
   const PRICING_CONFIG = {
     STANDARD_SHIPPING_FEE: 250,
+    EXPRESS_SHIPPING_FEE: 600,
     FREE_SHIPPING_THRESHOLD: 5000,
     MAX_ITEM_QUANTITY: 99,
+  };
+
+  const DELIVERY_METHODS = {
+    standard: {
+      id: "standard",
+      label: "Standard Delivery",
+      eta: "3-5 business days",
+    },
+    express: {
+      id: "express",
+      label: "Express Delivery",
+      eta: "1-2 business days",
+    },
   };
 
   function getBasePrefix() {
@@ -257,6 +271,81 @@
     };
   }
 
+  function calculateCheckoutTotals(items, deliveryMethod, options) {
+    const methodKey = deliveryMethod === "express" ? "express" : "standard";
+    const methodMeta = DELIVERY_METHODS[methodKey];
+    const opts = options && typeof options === "object" ? options : {};
+    const baseTotals = calculateCartTotals(items, opts);
+
+    const expressShippingFee =
+      opts.expressShippingFee !== undefined && Number.isFinite(Number(opts.expressShippingFee))
+        ? Math.max(0, Number(opts.expressShippingFee))
+        : PRICING_CONFIG.EXPRESS_SHIPPING_FEE;
+
+    if (methodKey === "express" && baseTotals.itemCount > 0) {
+      return {
+        itemCount: baseTotals.itemCount,
+        subtotal: baseTotals.subtotal,
+        shipping: expressShippingFee,
+        total: baseTotals.subtotal + expressShippingFee,
+        standardShippingFee: baseTotals.standardShippingFee,
+        expressShippingFee: expressShippingFee,
+        freeShippingThreshold: baseTotals.freeShippingThreshold,
+        isFreeShipping: false,
+        amountToFreeShipping: 0,
+        deliveryMethod: methodMeta.id,
+        deliveryLabel: methodMeta.label,
+        deliveryEta: methodMeta.eta,
+      };
+    }
+
+    return {
+      itemCount: baseTotals.itemCount,
+      subtotal: baseTotals.subtotal,
+      shipping: baseTotals.shipping,
+      total: baseTotals.total,
+      standardShippingFee: baseTotals.standardShippingFee,
+      expressShippingFee: expressShippingFee,
+      freeShippingThreshold: baseTotals.freeShippingThreshold,
+      isFreeShipping: baseTotals.isFreeShipping,
+      amountToFreeShipping: baseTotals.amountToFreeShipping,
+      deliveryMethod: methodMeta.id,
+      deliveryLabel: methodMeta.label,
+      deliveryEta: methodMeta.eta,
+    };
+  }
+
+  function readOrders() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed)
+        ? parsed.filter(function (order) {
+            return order && typeof order === "object" && order.orderId;
+          })
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveOrder(order) {
+    if (!order || typeof order !== "object" || !order.orderId) return null;
+    const orders = readOrders();
+    orders.unshift(order);
+    writeStorageArrayOrders(STORAGE_KEYS.ORDERS, orders);
+    return order;
+  }
+
+  function writeStorageArrayOrders(key, list) {
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch {
+      // Ignore storage errors if private mode blocks localStorage
+    }
+  }
+
   function readWishlist() {
     return readStorageArray(STORAGE_KEYS.WISHLIST);
   }
@@ -365,6 +454,7 @@
   window.DripDropStore = {
     STORAGE_KEYS: STORAGE_KEYS,
     PRICING_CONFIG: PRICING_CONFIG,
+    DELIVERY_METHODS: DELIVERY_METHODS,
     resolveAssetPath: resolveAssetPath,
     formatPrice: formatPrice,
     escapeHtml: escapeHtml,
@@ -377,6 +467,9 @@
     clearCart: clearCart,
     moveCartItemToWishlist: moveCartItemToWishlist,
     calculateCartTotals: calculateCartTotals,
+    calculateCheckoutTotals: calculateCheckoutTotals,
+    readOrders: readOrders,
+    saveOrder: saveOrder,
     readWishlist: readWishlist,
     saveWishlist: saveWishlist,
     addToWishlist: addToWishlist,

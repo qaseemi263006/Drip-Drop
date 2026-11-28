@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Drip Drop — Wear the Vibe</title>
+  <meta name="description" content="Complete your demo Drip Drop streetwear order, choose delivery and demo payment options, and view your order confirmation receipt.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/shop-pages.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="shop-main" id="main-content">
+    <div class="shop-container">
+      <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+        <div class="breadcrumb-trail">
+          <a class="breadcrumb-link" href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a class="breadcrumb-link" href="cart.html">Shopping Cart</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" aria-current="page">Checkout</span>
+        </div>
+        <a class="breadcrumb-link" href="cart.html">&larr; Back to Cart</a>
+      </nav>
+
+      <header class="shop-page-header">
+        <h1 class="section-pill-heading" id="checkout-heading">Checkout</h1>
+        <p class="shop-page-subtitle">
+          Enter your delivery details and review your order below. Payment options are demo-only for project demonstration.
+        </p>
+      </header>
+
+      <section aria-labelledby="checkout-heading">
+        <div id="dd-checkout-content" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="shop-toast" id="dd-shop-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/shop-store.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const store = window.DripDropStore;
+      if (!store) return;
+
+      const contentEl = document.getElementById("dd-checkout-content");
+      const toastEl = document.getElementById("dd-shop-toast");
+
+      let selectedDelivery = "standard";
+      let selectedPayment = "cod";
+      let selectedWallet = "JazzCash";
+      let confirmedOrder = null;
+
+      function getFallbackCrownMarkup() {
+        return `
+          <div class="product-media-fallback">
+            <svg viewBox="0 0 40 30" fill="none" aria-hidden="true">
+              <path d="M4 23L2 7L12 15L20 4L28 15L38 7L36 23H4Z"
+                    stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M6 27H34" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>Drip Drop</span>
+          </div>
+        `;
+      }
+
+      function getNormalizedQty(item) {
+        const raw =
+          item && item.quantity !== undefined && item.quantity !== null && item.quantity !== ""
+            ? Number(item.quantity)
+            : 1;
+        return Number.isFinite(raw) && raw > 0
+          ? Math.min(store.PRICING_CONFIG.MAX_ITEM_QUANTITY, Math.floor(raw))
+          : 1;
+      }
+
+      function getEmptyCartMarkup() {
+        const wishlistCount = store.readWishlist().length;
+        const wishlistBtn = wishlistCount > 0
+          ? `<a class="dd-btn dd-btn-outline" href="wishlist.html">View Wishlist (${wishlistCount})</a>`
+          : "";
+
+        return `
+          <div class="shop-empty-state">
+            <div class="shop-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="20" r="1.5"></circle>
+                <circle cx="18" cy="20" r="1.5"></circle>
+                <path d="M2 3H5L7.4 14.5A1.5 1.5 0 0 0 8.9 15.7H18.4A1.5 1.5 0 0 0 19.9 14.5L21 7H6"></path>
+              </svg>
+            </div>
+            <h2 class="shop-empty-title">Your cart is empty</h2>
+            <p class="shop-empty-copy">
+              Add at least one Drip Drop item to your shopping cart before proceeding to checkout.
+            </p>
+            <div class="shop-empty-actions">
+              <a class="dd-btn dd-btn-primary" href="../index.html#new-arrivals">Browse New Arrivals</a>
+              <a class="dd-btn dd-btn-outline" href="cart.html">Go to Shopping Cart</a>
+              ${wishlistBtn}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildSummaryItemsMarkup(items) {
+        return items
+          .map(function (item) {
+            const safeName = store.escapeHtml(item.name || "Drip Drop Item");
+            const unitPrice = Number.isFinite(Number(item.price)) && Number(item.price) >= 0
+              ? Number(item.price)
+              : 0;
+            const qty = getNormalizedQty(item);
+            const lineTotal = unitPrice * qty;
+            const resolvedImg = store.resolveAssetPath(item.image || "");
+
+            const media = resolvedImg
+              ? `<img src="${store.escapeHtml(resolvedImg)}" alt="${safeName}" loading="lazy" data-fallback-img="true">`
+              : getFallbackCrownMarkup();
+
+            return `
+              <div class="checkout-summary-item">
+                <div class="checkout-summary-thumb">${media}</div>
+                <div>
+                  <p class="checkout-summary-name">${safeName}</p>
+                  <p class="checkout-summary-qty">Qty: ${qty} &times; ${store.formatPrice(unitPrice)}</p>
+                </div>
+                <span class="checkout-summary-line-total">${store.formatPrice(lineTotal)}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function getDemoPaymentLabel(paymentMethod, walletProvider) {
+        if (paymentMethod === "card") return "Card (Demo Payment)";
+        if (paymentMethod === "wallet") return "Mobile Wallet (Demo — " + walletProvider + ")";
+        return "Cash on Delivery (COD)";
+      }
+
+      function getDemoPaymentDescription(paymentMethod) {
+        if (paymentMethod === "card") {
+          return "Demo mode: No real card numbers, expiry dates, or CVVs are collected or stored. Submitting simulates card payment approval.";
+        }
+        if (paymentMethod === "wallet") {
+          return "Demo mode: Select a sample wallet provider below. No PINs, OTPs, or real wallet credentials are collected or stored.";
+        }
+        return "Pay in cash when your Drip Drop parcel arrives at your doorstep.";
+      }
+
+      function buildCheckoutMarkup(items) {
+        const totals = store.calculateCheckoutTotals(items, selectedDelivery);
+        const standardTotals = store.calculateCheckoutTotals(items, "standard");
+        const standardLabel = standardTotals.isFreeShipping
+          ? "Free"
+          : store.formatPrice(standardTotals.standardShippingFee);
+        const expressLabel = store.formatPrice(totals.expressShippingFee);
+
+        const shippingRowText = totals.shipping === 0 ? "Free" : store.formatPrice(totals.shipping);
+        const shippingNotice = selectedDelivery === "express"
+          ? `<div class="shipping-notice" id="dd-checkout-shipping-notice">Express Delivery selected (${store.escapeHtml(store.DELIVERY_METHODS.express.eta)}).</div>`
+          : totals.isFreeShipping
+            ? `<div class="shipping-notice is-free" id="dd-checkout-shipping-notice">Free Standard Shipping applied (${store.formatPrice(totals.freeShippingThreshold)}+).</div>`
+            : `<div class="shipping-notice" id="dd-checkout-shipping-notice">Standard Delivery (${store.escapeHtml(store.DELIVERY_METHODS.standard.eta)}). Free at ${store.formatPrice(totals.freeShippingThreshold)}+.</div>`;
+
+        return `
+          <div class="checkout-layout">
+            <form class="checkout-form-stack" id="dd-checkout-form" novalidate>
+              <div class="form-error-banner" id="dd-form-error-banner" role="alert" hidden></div>
+
+              <!-- 1. Customer & Shipping Form -->
+              <section class="shop-panel checkout-section-card" aria-labelledby="section-customer">
+                <h2 class="checkout-section-title" id="section-customer">
+                  <span class="checkout-step-badge" aria-hidden="true">1</span>
+                  <span>Customer &amp; Delivery Information</span>
+                </h2>
+
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="dd-full-name">
+                      Full Name <span class="field-required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="field-input"
+                           id="dd-full-name"
+                           name="fullName"
+                           type="text"
+                           autocomplete="name"
+                           placeholder="e.g. Ayesha Khan"
+                           aria-describedby="dd-full-name-error"
+                           required>
+                    <p class="field-error" id="dd-full-name-error"></p>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="field-group">
+                      <label class="field-label" for="dd-email">
+                        Email Address <span class="field-required" aria-hidden="true">*</span>
+                      </label>
+                      <input class="field-input"
+                             id="dd-email"
+                             name="email"
+                             type="email"
+                             autocomplete="email"
+                             placeholder="name@example.com"
+                             aria-describedby="dd-email-error"
+                             required>
+                      <p class="field-error" id="dd-email-error"></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="dd-phone">
+                        Phone Number <span class="field-required" aria-hidden="true">*</span>
+                      </label>
+                      <input class="field-input"
+                             id="dd-phone"
+                             name="phone"
+                             type="tel"
+                             autocomplete="tel"
+                             placeholder="0300-1234567"
+                             aria-describedby="dd-phone-error"
+                             required>
+                      <p class="field-error" id="dd-phone-error"></p>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="dd-address">
+                      Delivery Address <span class="field-required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="field-input"
+                           id="dd-address"
+                           name="address"
+                           type="text"
+                           autocomplete="street-address"
+                           placeholder="House / Flat #, Street, Sector or Area"
+                           aria-describedby="dd-address-error"
+                           required>
+                    <p class="field-error" id="dd-address-error"></p>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="field-group">
+                      <label class="field-label" for="dd-city">
+                        City <span class="field-required" aria-hidden="true">*</span>
+                      </label>
+                      <input class="field-input"
+                             id="dd-city"
+                             name="city"
+                             type="text"
+                             autocomplete="address-level2"
+                             placeholder="e.g. Islamabad"
+                             aria-describedby="dd-city-error"
+                             required>
+                      <p class="field-error" id="dd-city-error"></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="dd-postal-code">
+                        Postal Code <span class="field-required" aria-hidden="true">*</span>
+                      </label>
+                      <input class="field-input"
+                             id="dd-postal-code"
+                             name="postalCode"
+                             type="text"
+                             autocomplete="postal-code"
+                             placeholder="e.g. 44000"
+                             aria-describedby="dd-postal-code-error"
+                             required>
+                      <p class="field-error" id="dd-postal-code-error"></p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Delivery Options -->
+              <section class="shop-panel checkout-section-card" aria-labelledby="section-delivery">
+                <h2 class="checkout-section-title" id="section-delivery">
+                  <span class="checkout-step-badge" aria-hidden="true">2</span>
+                  <span>Delivery Option</span>
+                </h2>
+
+                <div class="option-cards" role="radiogroup" aria-labelledby="section-delivery">
+                  <label class="option-card${selectedDelivery === "standard" ? " is-selected" : ""}" data-delivery-card="standard">
+                    <span class="option-card-main">
+                      <input type="radio"
+                             name="deliveryMethod"
+                             value="standard"
+                             ${selectedDelivery === "standard" ? "checked" : ""}>
+                      <span>
+                        <span class="option-card-title">${store.escapeHtml(store.DELIVERY_METHODS.standard.label)}</span>
+                        <span class="option-card-desc">Estimated arrival in ${store.escapeHtml(store.DELIVERY_METHODS.standard.eta)} (Free over ${store.formatPrice(totals.freeShippingThreshold)})</span>
+                      </span>
+                    </span>
+                    <span class="option-card-price">${standardLabel}</span>
+                  </label>
+
+                  <label class="option-card${selectedDelivery === "express" ? " is-selected" : ""}" data-delivery-card="express">
+                    <span class="option-card-main">
+                      <input type="radio"
+                             name="deliveryMethod"
+                             value="express"
+                             ${selectedDelivery === "express" ? "checked" : ""}>
+                      <span>
+                        <span class="option-card-title">${store.escapeHtml(store.DELIVERY_METHODS.express.label)}</span>
+                        <span class="option-card-desc">Priority dispatch (${store.escapeHtml(store.DELIVERY_METHODS.express.eta)})</span>
+                      </span>
+                    </span>
+                    <span class="option-card-price">${expressLabel}</span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- 3. Demo Payment Options -->
+              <section class="shop-panel checkout-section-card" aria-labelledby="section-payment">
+                <h2 class="checkout-section-title" id="section-payment">
+                  <span class="checkout-step-badge" aria-hidden="true">3</span>
+                  <span>Payment Method (Demo Only)</span>
+                </h2>
+
+                <div class="option-cards" role="radiogroup" aria-labelledby="section-payment">
+                  <label class="option-card${selectedPayment === "cod" ? " is-selected" : ""}" data-payment-card="cod">
+                    <span class="option-card-main">
+                      <input type="radio"
+                             name="paymentMethod"
+                             value="cod"
+                             ${selectedPayment === "cod" ? "checked" : ""}>
+                      <span>
+                        <span class="option-card-title">Cash on Delivery (COD)</span>
+                        <span class="option-card-desc">Pay cash when your Drip Drop order is delivered.</span>
+                      </span>
+                    </span>
+                    <span class="option-card-price">Demo</span>
+                  </label>
+
+                  <label class="option-card${selectedPayment === "card" ? " is-selected" : ""}" data-payment-card="card">
+                    <span class="option-card-main">
+                      <input type="radio"
+                             name="paymentMethod"
+                             value="card"
+                             ${selectedPayment === "card" ? "checked" : ""}>
+                      <span>
+                        <span class="option-card-title">Credit / Debit Card (Demo)</span>
+                        <span class="option-card-desc">Simulates card checkout without collecting real card data.</span>
+                      </span>
+                    </span>
+                    <span class="option-card-price">Demo</span>
+                  </label>
+
+                  <label class="option-card${selectedPayment === "wallet" ? " is-selected" : ""}" data-payment-card="wallet">
+                    <span class="option-card-main">
+                      <input type="radio"
+                             name="paymentMethod"
+                             value="wallet"
+                             ${selectedPayment === "wallet" ? "checked" : ""}>
+                      <span>
+                        <span class="option-card-title">Mobile Wallet (Demo)</span>
+                        <span class="option-card-desc">Simulated wallet payment (JazzCash / Easypaisa).</span>
+                      </span>
+                    </span>
+                    <span class="option-card-price">Demo</span>
+                  </label>
+                </div>
+
+                <div class="demo-payment-note" id="dd-payment-demo-note" aria-live="polite">
+                  <span id="dd-payment-demo-text">${store.escapeHtml(getDemoPaymentDescription(selectedPayment))}</span>
+                  <div class="demo-wallet-picker" id="dd-wallet-picker" ${selectedPayment === "wallet" ? "" : "hidden"}>
+                    <label class="demo-wallet-chip">
+                      <input type="radio" name="walletProvider" value="JazzCash" ${selectedWallet === "JazzCash" ? "checked" : ""}>
+                      <span>JazzCash (Demo)</span>
+                    </label>
+                    <label class="demo-wallet-chip">
+                      <input type="radio" name="walletProvider" value="Easypaisa" ${selectedWallet === "Easypaisa" ? "checked" : ""}>
+                      <span>Easypaisa (Demo)</span>
+                    </label>
+                  </div>
+                </div>
+              </section>
+            </form>
+
+            <!-- Sticky Order Summary -->
+            <aside class="shop-panel cart-summary-card" aria-label="Order summary">
+              <h2 class="summary-heading">Order Summary</h2>
+
+              <div class="checkout-summary-items">
+                ${buildSummaryItemsMarkup(items)}
+              </div>
+
+              ${shippingNotice}
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Subtotal (${totals.itemCount} ${totals.itemCount === 1 ? "item" : "items"})</span>
+                  <span class="summary-row-value" id="dd-checkout-subtotal">${store.formatPrice(totals.subtotal)}</span>
+                </div>
+
+                <div class="summary-row">
+                  <span id="dd-checkout-shipping-label">Shipping (${store.escapeHtml(totals.deliveryLabel)})</span>
+                  <span class="summary-row-value${totals.shipping === 0 ? " is-free" : ""}" id="dd-checkout-shipping">${shippingRowText}</span>
+                </div>
+
+                <hr class="summary-divider">
+
+                <div class="summary-total-row">
+                  <span>Total</span>
+                  <span class="summary-total-value" id="dd-checkout-total">${store.formatPrice(totals.total)}</span>
+                </div>
+              </div>
+
+              <div class="summary-actions">
+                <button type="submit"
+                        form="dd-checkout-form"
+                        class="dd-btn dd-btn-primary"
+                        id="dd-place-order-btn">
+                  Place Demo Order
+                </button>
+                <a class="dd-btn dd-btn-outline" href="cart.html">
+                  Edit Shopping Cart
+                </a>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      function buildReceiptMarkup(order) {
+        const formattedDate = new Date(order.createdAt).toLocaleString("en-PK", {
+          dateStyle: "medium",
+          timeStyle: "short",
+        });
+        const shippingText = order.shipping === 0 ? "Free" : store.formatPrice(order.shipping);
+
+        return `
+          <article class="shop-panel receipt-card" aria-label="Order confirmation receipt">
+            <header class="receipt-header">
+              <div class="receipt-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h2 class="receipt-title">Demo Order Confirmed!</h2>
+              <p class="receipt-subtitle">
+                Thank you, ${store.escapeHtml(order.customer.fullName)}. Your Drip Drop demo order has been recorded and your cart is now cleared.
+              </p>
+              <span class="receipt-id-pill">Order ID: ${store.escapeHtml(order.orderId)}</span>
+            </header>
+
+            <div class="receipt-meta-grid">
+              <div class="receipt-meta-box">
+                <h3>Delivery Details</h3>
+                <p><strong>${store.escapeHtml(order.customer.fullName)}</strong></p>
+                <p>${store.escapeHtml(order.customer.address)}</p>
+                <p>${store.escapeHtml(order.customer.city)}, ${store.escapeHtml(order.customer.postalCode)}</p>
+                <p>${store.escapeHtml(order.customer.phone)}</p>
+                <p>${store.escapeHtml(order.customer.email)}</p>
+              </div>
+
+              <div class="receipt-meta-box">
+                <h3>Order &amp; Payment</h3>
+                <p><strong>Placed:</strong> ${store.escapeHtml(formattedDate)}</p>
+                <p><strong>Delivery:</strong> ${store.escapeHtml(order.deliveryLabel)} (${store.escapeHtml(order.deliveryEta)})</p>
+                <p><strong>Payment:</strong> ${store.escapeHtml(order.paymentLabel)}</p>
+                <p><strong>Status:</strong> Confirmed (Demo)</p>
+              </div>
+            </div>
+
+            <div class="receipt-items-box">
+              <h3>Items Ordered (${order.itemCount})</h3>
+              <div class="checkout-summary-items">
+                ${buildSummaryItemsMarkup(order.items)}
+              </div>
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span class="summary-row-value">${store.formatPrice(order.subtotal)}</span>
+                </div>
+                <div class="summary-row">
+                  <span>Shipping (${store.escapeHtml(order.deliveryLabel)})</span>
+                  <span class="summary-row-value${order.shipping === 0 ? " is-free" : ""}">${shippingText}</span>
+                </div>
+                <hr class="summary-divider">
+                <div class="summary-total-row">
+                  <span>Total</span>
+                  <span class="summary-total-value">${store.formatPrice(order.total)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="receipt-actions">
+              <button type="button" class="dd-btn dd-btn-dark" id="dd-print-receipt-btn">
+                Print Receipt
+              </button>
+              <a class="dd-btn dd-btn-primary" href="../index.html#new-arrivals">
+                Continue Shopping
+              </a>
+              <a class="dd-btn dd-btn-outline" href="wishlist.html">
+                View Wishlist
+              </a>
+            </div>
+          </article>
+        `;
+      }
+
+      function attachImageFallbacks() {
+        if (!contentEl) return;
+
+        function replaceWithFallback(img) {
+          const mediaBox = img.parentElement;
+          if (!mediaBox) return;
+          img.remove();
+          mediaBox.insertAdjacentHTML("beforeend", getFallbackCrownMarkup());
+        }
+
+        contentEl.querySelectorAll('img[data-fallback-img="true"]').forEach(function (img) {
+          if (img.complete && img.naturalWidth === 0) {
+            replaceWithFallback(img);
+            return;
+          }
+          img.addEventListener("error", function () {
+            replaceWithFallback(img);
+          }, { once: true });
+        });
+      }
+
+      function updateSummaryDisplay() {
+        const items = store.readCart();
+        const totals = store.calculateCheckoutTotals(items, selectedDelivery);
+
+        const subtotalEl = document.getElementById("dd-checkout-subtotal");
+        const shippingLabelEl = document.getElementById("dd-checkout-shipping-label");
+        const shippingEl = document.getElementById("dd-checkout-shipping");
+        const totalEl = document.getElementById("dd-checkout-total");
+        const noticeEl = document.getElementById("dd-checkout-shipping-notice");
+
+        if (subtotalEl) subtotalEl.textContent = store.formatPrice(totals.subtotal);
+        if (shippingLabelEl) shippingLabelEl.textContent = "Shipping (" + totals.deliveryLabel + ")";
+        if (shippingEl) {
+          shippingEl.textContent = totals.shipping === 0 ? "Free" : store.formatPrice(totals.shipping);
+          shippingEl.classList.toggle("is-free", totals.shipping === 0);
+        }
+        if (totalEl) totalEl.textContent = store.formatPrice(totals.total);
+
+        if (noticeEl) {
+          if (selectedDelivery === "express") {
+            noticeEl.className = "shipping-notice";
+            noticeEl.textContent = "Express Delivery selected (" + store.DELIVERY_METHODS.express.eta + ").";
+          } else if (totals.isFreeShipping) {
+            noticeEl.className = "shipping-notice is-free";
+            noticeEl.textContent = "Free Standard Shipping applied (" + store.formatPrice(totals.freeShippingThreshold) + "+).";
+          } else {
+            noticeEl.className = "shipping-notice";
+            noticeEl.textContent = "Standard Delivery (" + store.DELIVERY_METHODS.standard.eta + "). Free at " + store.formatPrice(totals.freeShippingThreshold) + "+.";
+          }
+        }
+
+        document.querySelectorAll("[data-delivery-card]").forEach(function (card) {
+          card.classList.toggle("is-selected", card.dataset.deliveryCard === selectedDelivery);
+        });
+      }
+
+      function updatePaymentDisplay() {
+        document.querySelectorAll("[data-payment-card]").forEach(function (card) {
+          card.classList.toggle("is-selected", card.dataset.paymentCard === selectedPayment);
+        });
+
+        const demoTextEl = document.getElementById("dd-payment-demo-text");
+        const walletPickerEl = document.getElementById("dd-wallet-picker");
+        if (demoTextEl) {
+          demoTextEl.textContent = getDemoPaymentDescription(selectedPayment);
+        }
+        if (walletPickerEl) {
+          walletPickerEl.hidden = selectedPayment !== "wallet";
+        }
+      }
+
+      const VALIDATION_RULES = [
+        {
+          id: "dd-full-name",
+          key: "fullName",
+          validate: function (val) {
+            if (!val) return "Please enter your full name.";
+            if (val.length < 2) return "Full name must be at least 2 characters.";
+            return "";
+          },
+        },
+        {
+          id: "dd-email",
+          key: "email",
+          validate: function (val) {
+            if (!val) return "Please enter your email address.";
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+              return "Please enter a valid email address (e.g. name@example.com).";
+            }
+            return "";
+          },
+        },
+        {
+          id: "dd-phone",
+          key: "phone",
+          validate: function (val) {
+            if (!val) return "Please enter your phone number.";
+            const digitsOnly = val.replace(/[\s+\-()]/g, "");
+            if (!/^\d{10,15}$/.test(digitsOnly)) {
+              return "Please enter a valid phone number (10 to 15 digits).";
+            }
+            return "";
+          },
+        },
+        {
+          id: "dd-address",
+          key: "address",
+          validate: function (val) {
+            if (!val) return "Please enter your delivery address.";
+            if (val.length < 5) return "Please enter a more complete delivery address.";
+            return "";
+          },
+        },
+        {
+          id: "dd-city",
+          key: "city",
+          validate: function (val) {
+            if (!val) return "Please enter your city.";
+            if (val.length < 2) return "City name must be at least 2 characters.";
+            return "";
+          },
+        },
+        {
+          id: "dd-postal-code",
+          key: "postalCode",
+          validate: function (val) {
+            if (!val) return "Please enter your postal code.";
+            if (!/^[A-Za-z0-9\s-]{4,10}$/.test(val)) {
+              return "Please enter a valid postal code (4 to 10 characters).";
+            }
+            return "";
+          },
+        },
+      ];
+
+      function setFieldError(inputEl, message) {
+        if (!inputEl) return;
+        const errorEl = document.getElementById(inputEl.id + "-error");
+        const hasError = Boolean(message);
+        inputEl.classList.toggle("is-invalid", hasError);
+        inputEl.setAttribute("aria-invalid", hasError ? "true" : "false");
+        if (errorEl) {
+          errorEl.textContent = message || "";
+        }
+      }
+
+      function validateCheckoutForm() {
+        const values = {};
+        let firstInvalidEl = null;
+        let errorCount = 0;
+
+        VALIDATION_RULES.forEach(function (rule) {
+          const inputEl = document.getElementById(rule.id);
+          const rawVal = inputEl ? inputEl.value.trim() : "";
+          values[rule.key] = rawVal;
+          const errorMsg = rule.validate(rawVal);
+          setFieldError(inputEl, errorMsg);
+          if (errorMsg) {
+            errorCount += 1;
+            if (!firstInvalidEl) firstInvalidEl = inputEl;
+          }
+        });
+
+        const bannerEl = document.getElementById("dd-form-error-banner");
+        if (bannerEl) {
+          if (errorCount > 0) {
+            bannerEl.textContent =
+              "Please fix the " + errorCount + " highlighted field" + (errorCount === 1 ? "" : "s") + " before placing your order.";
+            bannerEl.hidden = false;
+          } else {
+            bannerEl.hidden = true;
+            bannerEl.textContent = "";
+          }
+        }
+
+        if (firstInvalidEl) {
+          firstInvalidEl.focus();
+        }
+
+        return {
+          valid: errorCount === 0,
+          values: values,
+        };
+      }
+
+      function generateOrderId() {
+        const now = new Date();
+        const yyyy = String(now.getFullYear());
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        const rand = String(Math.floor(1000 + Math.random() * 9000));
+        return "DD-" + yyyy + mm + dd + "-" + rand;
+      }
+
+      function wireCheckoutInteractions() {
+        const formEl = document.getElementById("dd-checkout-form");
+        if (!formEl) return;
+
+        VALIDATION_RULES.forEach(function (rule) {
+          const inputEl = document.getElementById(rule.id);
+          if (!inputEl) return;
+
+          inputEl.addEventListener("input", function () {
+            if (inputEl.classList.contains("is-invalid")) {
+              setFieldError(inputEl, rule.validate(inputEl.value.trim()));
+            }
+          });
+
+          inputEl.addEventListener("blur", function () {
+            if (inputEl.value.trim() !== "" || inputEl.classList.contains("is-invalid")) {
+              setFieldError(inputEl, rule.validate(inputEl.value.trim()));
+            }
+          });
+        });
+
+        formEl.addEventListener("change", function (event) {
+          const target = event.target;
+          if (!target) return;
+
+          if (target.name === "deliveryMethod") {
+            selectedDelivery = target.value === "express" ? "express" : "standard";
+            updateSummaryDisplay();
+          } else if (target.name === "paymentMethod") {
+            selectedPayment =
+              target.value === "card" || target.value === "wallet" ? target.value : "cod";
+            updatePaymentDisplay();
+          } else if (target.name === "walletProvider") {
+            selectedWallet = target.value === "Easypaisa" ? "Easypaisa" : "JazzCash";
+          }
+        });
+
+        formEl.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const validation = validateCheckoutForm();
+          if (!validation.valid) {
+            store.showToast("Please check the highlighted form fields.", toastEl);
+            return;
+          }
+
+          const cartItems = store.readCart();
+          if (cartItems.length === 0) {
+            renderCheckout();
+            store.showToast("Your cart is empty.", toastEl);
+            return;
+          }
+
+          const totals = store.calculateCheckoutTotals(cartItems, selectedDelivery);
+          const order = {
+            orderId: generateOrderId(),
+            createdAt: new Date().toISOString(),
+            customer: validation.values,
+            deliveryMethod: totals.deliveryMethod,
+            deliveryLabel: totals.deliveryLabel,
+            deliveryEta: totals.deliveryEta,
+            paymentMethod: selectedPayment,
+            paymentLabel: getDemoPaymentLabel(selectedPayment, selectedWallet),
+            items: cartItems.map(function (item) {
+              return {
+                id: String(item.id),
+                name: String(item.name || "Drip Drop Item"),
+                price: Number(item.price) || 0,
+                image: String(item.image || ""),
+                quantity: getNormalizedQty(item),
+              };
+            }),
+            itemCount: totals.itemCount,
+            subtotal: totals.subtotal,
+            shipping: totals.shipping,
+            total: totals.total,
+          };
+
+          store.saveOrder(order);
+          confirmedOrder = order;
+
+          // Clear cart ONLY after successful demo order confirmation
+          store.clearCart();
+          renderCheckout();
+          store.showToast("Demo order " + order.orderId + " confirmed!", toastEl);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      function renderCheckout() {
+        if (!contentEl) return;
+
+        if (confirmedOrder) {
+          contentEl.innerHTML = buildReceiptMarkup(confirmedOrder);
+          attachImageFallbacks();
+          const printBtn = document.getElementById("dd-print-receipt-btn");
+          if (printBtn) {
+            printBtn.addEventListener("click", function () {
+              window.print();
+            });
+          }
+          return;
+        }
+
+        const items = store.readCart();
+        if (items.length === 0) {
+          contentEl.innerHTML = getEmptyCartMarkup();
+          return;
+        }
+
+        contentEl.innerHTML = buildCheckoutMarkup(items);
+        attachImageFallbacks();
+        wireCheckoutInteractions();
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (confirmedOrder) return;
+        if (
+          event.key === store.STORAGE_KEYS.CART ||
+          event.key === store.STORAGE_KEYS.WISHLIST
+        ) {
+          renderCheckout();
+        }
+      });
+
+      renderCheckout();
+    })();
+  </script>
+</body>
+</html>
