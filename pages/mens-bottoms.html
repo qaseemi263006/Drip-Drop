@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men's Bottoms &amp; Outerwear | Drip Drop — Cargo, Pants &amp; Jackets</title>
+  <meta name="description" content="Shop Drip Drop Men's Bottoms and Outerwear: utility cargo pants, relaxed trousers, bomber jackets, and coach jackets.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ========================================================================
+       Men's Bottoms & Outerwear Page Styles (Cargo, Pants & Jackets)
+       ======================================================================== */
+
+    .mens-main {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(147, 51, 234, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(168, 85, 247, 0.22) 0%, transparent 26%),
+        var(--dd-lavender);
+      padding-bottom: 2.75rem;
+    }
+
+    .mens-container {
+      max-width: var(--dd-max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Men's Sub-Navigation */
+    .mens-subnav {
+      background-color: var(--dd-black-soft);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 0.65rem 0;
+    }
+
+    .mens-subnav-inner {
+      max-width: var(--dd-max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mens-subnav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .subnav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 1rem;
+      border-radius: var(--dd-radius);
+      border: 1px solid rgba(212, 191, 249, 0.35);
+      background-color: var(--dd-black);
+      color: var(--dd-white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dd-transition), border-color var(--dd-transition), transform var(--dd-transition);
+    }
+
+    .subnav-pill:hover {
+      border-color: var(--dd-purple-bright);
+      background-color: var(--dd-purple-deep);
+      transform: translateY(-1px);
+    }
+
+    .subnav-pill.is-active {
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      border-color: var(--dd-lavender);
+      color: var(--dd-white);
+    }
+
+    .subnav-home-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--dd-lavender-muted);
+      text-decoration: none;
+      transition: color var(--dd-transition);
+    }
+
+    .subnav-home-link:hover {
+      color: var(--dd-white);
+      text-decoration: underline;
+    }
+
+    /* Page Banner */
+    .page-banner {
+      padding: 2rem 0 1.25rem;
+      text-align: center;
+    }
+
+    .page-banner-box {
+      padding: 1.75rem 1.5rem;
+      border-radius: 22px;
+      border: 2px solid var(--dd-black-soft);
+      background: linear-gradient(135deg, var(--dd-lavender-light), #e5d2ff);
+      box-shadow: 0 10px 24px rgba(13, 13, 18, 0.1);
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      padding: 0.28rem 0.85rem;
+      border-radius: var(--dd-radius);
+      background-color: var(--dd-black);
+      color: var(--dd-lavender);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: var(--dd-black);
+    }
+
+    .page-underline {
+      width: min(240px, 65%);
+      height: 5px;
+      margin: 0.65rem auto 0.9rem;
+      border-radius: var(--dd-radius);
+      background: linear-gradient(90deg, var(--dd-purple-deep), var(--dd-purple-bright), var(--dd-purple));
+    }
+
+    .page-subtitle {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 1rem;
+      color: #3a2e52;
+    }
+
+    /* Section Headings */
+    .catalog-section {
+      padding: 1.25rem 0 1.6rem;
+    }
+
+    .section-pill-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-pill-heading {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 2rem;
+      border-radius: var(--dd-radius);
+      border: 2px solid var(--dd-black);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.22);
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-pill-btn {
+      padding: 0.45rem 1.15rem;
+      border-radius: var(--dd-radius);
+      border: 1.5px solid var(--dd-black-soft);
+      background-color: var(--dd-lavender-light);
+      color: var(--dd-text-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dd-transition), color var(--dd-transition), border-color var(--dd-transition);
+    }
+
+    .filter-pill-btn:hover {
+      border-color: var(--dd-purple);
+    }
+
+    .filter-pill-btn.is-active {
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      border-color: var(--dd-black);
+      color: var(--dd-white);
+    }
+
+    .filter-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0 auto 1.2rem;
+      padding: 0.6rem 1rem;
+      max-width: 680px;
+      border-radius: 14px;
+      background-color: var(--dd-lavender-light);
+      border: 1px solid rgba(147, 51, 234, 0.35);
+      color: var(--dd-text-dark);
+      font-size: 0.94rem;
+    }
+
+    .filter-status-bar[hidden] {
+      display: none;
+    }
+
+    .filter-reset-btn {
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--dd-radius);
+      border: 1px solid var(--dd-purple);
+      background-color: var(--dd-black);
+      color: var(--dd-white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-reset-btn:hover {
+      background-color: var(--dd-purple);
+    }
+
+    /* Product Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 2px solid var(--dd-black-soft);
+      background-color: var(--dd-lavender-light);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(13, 13, 18, 0.1);
+      transition: transform var(--dd-transition), border-color var(--dd-transition), box-shadow var(--dd-transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--dd-purple);
+      box-shadow: 0 12px 26px rgba(107, 33, 168, 0.22);
+    }
+
+    .product-media {
+      position: relative;
+      background-color: var(--dd-lavender-light);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(20, 17, 29, 0.1);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 1;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--dd-radius);
+      background-color: var(--dd-black);
+      color: var(--dd-lavender);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .product-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+      background: linear-gradient(180deg, var(--dd-lavender-light), #e9d9ff);
+    }
+
+    .product-category-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--dd-purple-deep);
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--dd-black);
+    }
+
+    .product-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #463a61;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .product-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--dd-purple-deep);
+    }
+
+    .add-cart-btn {
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--dd-radius);
+      border: 1.5px solid var(--dd-black);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter var(--dd-transition), transform var(--dd-transition);
+    }
+
+    .add-cart-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .add-cart-btn.is-added {
+      background: var(--dd-black);
+      border-color: var(--dd-purple-bright);
+      color: var(--dd-lavender);
+    }
+
+    .empty-products {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      border-radius: 18px;
+      border: 2px dashed rgba(147, 51, 234, 0.5);
+      background-color: var(--dd-lavender-light);
+      color: var(--dd-text-dark);
+    }
+
+    .empty-products p {
+      margin: 0 0 0.85rem;
+    }
+
+    /* Cross-Link Banner */
+    .crosslink-banner {
+      margin-top: 2rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: 18px;
+      border: 2px solid var(--dd-black-soft);
+      background-color: var(--dd-black);
+      color: var(--dd-white);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .crosslink-text h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1.15rem;
+      color: var(--dd-lavender);
+    }
+
+    .crosslink-text p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--dd-text-muted);
+    }
+
+    .crosslink-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .crosslink-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.58rem 1.2rem;
+      border-radius: var(--dd-radius);
+      border: 1.5px solid var(--dd-purple-bright);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter var(--dd-transition), transform var(--dd-transition);
+    }
+
+    .crosslink-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .crosslink-btn--ghost {
+      background: transparent;
+      border-color: var(--dd-lavender-muted);
+      color: var(--dd-lavender);
+    }
+
+    .crosslink-btn--ghost:hover {
+      background-color: rgba(168, 85, 247, 0.25);
+    }
+
+    /* Toast Notification */
+    .cart-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1100;
+      padding: 0.75rem 1.15rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--dd-purple-bright);
+      background-color: var(--dd-black);
+      color: var(--dd-white);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(13, 13, 18, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cart-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .crosslink-banner {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .crosslink-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .cart-toast {
+        left: 1rem;
+        right: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="mens-main" id="main-content">
+    <!-- Men's Collection Sub-Navigation -->
+    <nav class="mens-subnav" aria-label="Men's collection pages">
+      <div class="mens-subnav-inner">
+        <div class="mens-subnav-links">
+          <a class="subnav-pill" href="mens-shop.html">Men's Shop</a>
+          <a class="subnav-pill" href="mens-tops.html">Men's Tops</a>
+          <a class="subnav-pill is-active" href="mens-bottoms.html" aria-current="page">Men's Bottoms &amp; Outerwear</a>
+        </div>
+        <a class="subnav-home-link" href="../index.html">&larr; Back to Home</a>
+      </div>
+    </nav>
+
+    <!-- Page Intro Banner -->
+    <section class="page-banner" aria-labelledby="bottoms-heading">
+      <div class="mens-container">
+        <div class="page-banner-box">
+          <span class="page-eyebrow">Men's Collection · Bottoms &amp; Outerwear</span>
+          <h1 class="page-title" id="bottoms-heading">Men's Bottoms &amp; Outerwear</h1>
+          <div class="page-underline" aria-hidden="true"></div>
+          <p class="page-subtitle">
+            Utility cargo pants, relaxed everyday trousers, and heavyweight streetwear jackets built for comfort and durability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Men's Bottoms & Outerwear Catalog -->
+    <section class="catalog-section" id="bottoms-catalog" aria-labelledby="bottoms-catalog-heading">
+      <div class="mens-container">
+        <div class="section-pill-wrap">
+          <h2 class="section-pill-heading" id="bottoms-catalog-heading">Cargo, Pants &amp; Jackets</h2>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter men's bottoms and outerwear by category">
+          <button type="button" class="filter-pill-btn is-active" data-category="All">All (6)</button>
+          <button type="button" class="filter-pill-btn" data-category="Cargo">Cargo</button>
+          <button type="button" class="filter-pill-btn" data-category="Pants">Pants</button>
+          <button type="button" class="filter-pill-btn" data-category="Jackets">Jackets</button>
+        </div>
+
+        <div class="filter-status-bar" id="dd-filter-status" hidden aria-live="polite">
+          <span id="dd-filter-text"></span>
+          <button type="button" class="filter-reset-btn" id="dd-filter-reset">Show All</button>
+        </div>
+
+        <div class="products-grid" id="mens-bottoms-grid"></div>
+
+        <div class="crosslink-banner">
+          <div class="crosslink-text">
+            <h3>Looking for T-Shirts, Hoodies &amp; Sweatshirts?</h3>
+            <p>Explore matching streetwear tops in the Men's Tops collection.</p>
+          </div>
+          <div class="crosslink-actions">
+            <a class="crosslink-btn" href="mens-tops.html">Shop Men's Tops &rarr;</a>
+            <a class="crosslink-btn crosslink-btn--ghost" href="mens-shop.html">Men's Shop Hub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-toast" id="dd-cart-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const CART_STORAGE_KEY = "dripdrop_cart";
+
+      function buildBottomSvg(titleText, type, baseColor, accentColor) {
+        let shape = "";
+        if (type === "cargo") {
+          shape =
+            '<path d="M134 78 L266 78 L286 326 L218 326 L200 198 L182 326 L114 326 Z" fill="' +
+            baseColor +
+            '" stroke="#0d0d12" stroke-width="6" stroke-linejoin="round"/>' +
+            '<rect x="116" y="176" width="38" height="58" rx="6" fill="' +
+            accentColor +
+            '" stroke="#0d0d12" stroke-width="4"/>' +
+            '<rect x="246" y="176" width="38" height="58" rx="6" fill="' +
+            accentColor +
+            '" stroke="#0d0d12" stroke-width="4"/>' +
+            '<line x1="136" y1="104" x2="264" y2="104" stroke="' +
+            accentColor +
+            '" stroke-width="5"/>';
+        } else if (type === "pants") {
+          shape =
+            '<path d="M142 78 L258 78 L276 326 L214 326 L200 195 L186 326 L124 326 Z" fill="' +
+            baseColor +
+            '" stroke="#0d0d12" stroke-width="6" stroke-linejoin="round"/>' +
+            '<line x1="144" y1="104" x2="256" y2="104" stroke="' +
+            accentColor +
+            '" stroke-width="5"/>' +
+            '<line x1="146" y1="126" x2="128" y2="310" stroke="' +
+            accentColor +
+            '" stroke-width="4" stroke-dasharray="10 8"/>' +
+            '<line x1="254" y1="126" x2="272" y2="310" stroke="' +
+            accentColor +
+            '" stroke-width="4" stroke-dasharray="10 8"/>';
+        } else if (type === "bomber") {
+          shape =
+            '<path d="M138 82 L72 130 L96 218 L128 202 L128 318 L272 318 L272 202 L304 218 L328 130 L262 82 L228 104 L172 104 Z" fill="' +
+            baseColor +
+            '" stroke="#0d0d12" stroke-width="6" stroke-linejoin="round"/>' +
+            '<line x1="200" y1="104" x2="200" y2="318" stroke="' +
+            accentColor +
+            '" stroke-width="6"/>' +
+            '<rect x="148" y="210" width="34" height="44" rx="6" fill="' +
+            accentColor +
+            '" opacity="0.85"/>' +
+            '<rect x="218" y="210" width="34" height="44" rx="6" fill="' +
+            accentColor +
+            '" opacity="0.85"/>';
+        } else {
+          shape =
+            '<path d="M136 82 L70 128 L92 214 L128 198 L128 318 L272 318 L272 198 L308 214 L330 128 L264 82 L228 96 L172 96 Z" fill="' +
+            baseColor +
+            '" stroke="#0d0d12" stroke-width="6" stroke-linejoin="round"/>' +
+            '<path d="M150 82 L176 116 L200 96 L224 116 L250 82" fill="none" stroke="' +
+            accentColor +
+            '" stroke-width="5"/>' +
+            '<line x1="200" y1="96" x2="200" y2="318" stroke="' +
+            accentColor +
+            '" stroke-width="5"/>' +
+            '<path d="M152 166 L147 146 L160 154 L168 140 L176 154 L189 146 L184 166 Z" fill="#ffffff"/>';
+        }
+
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="' +
+          titleText +
+          '">' +
+          '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#f6efff"/><stop offset="100%" stop-color="#d4bff9"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="400" height="400" fill="url(#bg)"/>' +
+          '<circle cx="200" cy="200" r="145" fill="#9333ea" opacity="0.14"/>' +
+          shape +
+          '</svg>';
+
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const BOTTOMS_PRODUCTS = [
+        {
+          id: "dd-shadow-cargo",
+          name: "Shadow Utility Cargo Pants",
+          category: "Cargo",
+          tag: "Bestseller",
+          subtitle: "6-pocket cotton twill · Adjustable cuffs",
+          price: 4999,
+          image: buildBottomSvg("Shadow Utility Cargo Pants", "cargo", "#171721", "#9333ea"),
+          alt: "Black Drip Drop utility cargo pants with purple side pockets"
+        },
+        {
+          id: "dd-ripstop-cargo",
+          name: "Tactical Ripstop Multi-Pocket Cargo",
+          category: "Cargo",
+          tag: "New Drop",
+          subtitle: "Durable ripstop weave · Relaxed fit",
+          price: 5299,
+          image: buildBottomSvg("Tactical Ripstop Multi-Pocket Cargo", "cargo", "#2c243d", "#a855f7"),
+          alt: "Dark slate Drip Drop ripstop cargo pants with lavender pocket flaps"
+        },
+        {
+          id: "dd-straight-pants",
+          name: "Street Relaxed Straight Pants",
+          category: "Pants",
+          tag: "Everyday",
+          subtitle: "Soft brushed twill · Purple side trim",
+          price: 3999,
+          image: buildBottomSvg("Street Relaxed Straight Pants", "pants", "#1f1c2c", "#a855f7"),
+          alt: "Black straight-leg Drip Drop pants with subtle purple stripe"
+        },
+        {
+          id: "dd-tapered-track-pants",
+          name: "Drip Fleece Tapered Track Pants",
+          category: "Pants",
+          tag: "Comfort Fit",
+          subtitle: "Elastic drawstring waist · Ankle cuffs",
+          price: 3699,
+          image: buildBottomSvg("Drip Fleece Tapered Track Pants", "pants", "#3b235a", "#eadcff"),
+          alt: "Deep plum-purple Drip Drop tapered track pants with lavender trim"
+        },
+        {
+          id: "dd-obsidian-bomber",
+          name: "Obsidian Crown Bomber Jacket",
+          category: "Jackets",
+          tag: "Outerwear",
+          subtitle: "Water-resistant shell · Quilted lining",
+          price: 7499,
+          image: buildBottomSvg("Obsidian Crown Bomber Jacket", "bomber", "#171721", "#9333ea"),
+          alt: "Obsidian black Drip Drop bomber jacket with purple zip and pockets"
+        },
+        {
+          id: "dd-purple-coach-jacket",
+          name: "Purple Storm Coach Jacket",
+          category: "Jackets",
+          tag: "Limited",
+          subtitle: "Snap-button front · Crown chest badge",
+          price: 6999,
+          image: buildBottomSvg("Purple Storm Coach Jacket", "coach", "#4c1d95", "#0d0d12"),
+          alt: "Deep purple Drip Drop coach jacket with black collar and white crown"
+        }
+      ];
+
+      const VALID_CATEGORIES = ["All", "Cargo", "Pants", "Jackets"];
+      let activeCategory = "All";
+      let activeSearch = "";
+      let toastTimer = null;
+
+      // Read optional ?category= query parameter from links on mens-shop.html
+      const params = new URLSearchParams(window.location.search);
+      const urlCategory = params.get("category");
+      if (urlCategory && VALID_CATEGORIES.includes(urlCategory)) {
+        activeCategory = urlCategory;
+      }
+
+      const gridEl = document.getElementById("mens-bottoms-grid");
+      const filterButtons = document.querySelectorAll(".filter-pill-btn");
+      const filterStatusEl = document.getElementById("dd-filter-status");
+      const filterTextEl = document.getElementById("dd-filter-text");
+      const filterResetBtn = document.getElementById("dd-filter-reset");
+      const toastEl = document.getElementById("dd-cart-toast");
+
+      function formatPrice(amount) {
+        return "Rs. " + amount.toLocaleString("en-PK");
+      }
+
+      function readCart() {
+        try {
+          const raw = localStorage.getItem(CART_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 2400);
+      }
+
+      function addToCart(product, buttonEl) {
+        const cart = readCart();
+        const existing = cart.find(function (item) {
+          return item && item.id === product.id;
+        });
+
+        if (existing) {
+          existing.quantity = (Number(existing.quantity) || 1) + 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+          });
+        }
+
+        try {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch {
+          // Ignore storage restrictions
+        }
+
+        if (window.DripDropUI && typeof window.DripDropUI.updateCartBadge === "function") {
+          window.DripDropUI.updateCartBadge();
+        }
+
+        if (buttonEl) {
+          buttonEl.textContent = "Added";
+          buttonEl.classList.add("is-added");
+          setTimeout(function () {
+            buttonEl.textContent = "Add to Cart";
+            buttonEl.classList.remove("is-added");
+          }, 1100);
+        }
+
+        showToast(product.name + " added to cart.");
+      }
+
+      function getFilteredProducts() {
+        const query = activeSearch.toLowerCase();
+        return BOTTOMS_PRODUCTS.filter(function (product) {
+          const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+          const matchesSearch =
+            !query ||
+            product.name.toLowerCase().includes(query) ||
+            product.category.toLowerCase().includes(query) ||
+            product.subtitle.toLowerCase().includes(query);
+          return matchesCategory && matchesSearch;
+        });
+      }
+
+      function updateFilterStatus(count) {
+        if (!filterStatusEl || !filterTextEl) return;
+        if (activeCategory === "All" && !activeSearch) {
+          filterStatusEl.hidden = true;
+          return;
+        }
+        const parts = [];
+        if (activeCategory !== "All") parts.push("Category: " + activeCategory);
+        if (activeSearch) parts.push('Search: "' + activeSearch + '"');
+        filterTextEl.textContent = "Showing " + count + " item(s) (" + parts.join(" · ") + ")";
+        filterStatusEl.hidden = false;
+      }
+
+      function renderProducts() {
+        if (!gridEl) return;
+        const products = getFilteredProducts();
+        updateFilterStatus(products.length);
+
+        if (products.length === 0) {
+          gridEl.innerHTML =
+            '<div class="empty-products">' +
+            '<p>No Men\'s Bottoms or Outerwear matched your filter.</p>' +
+            '<button type="button" class="filter-reset-btn" id="dd-empty-reset">Show All Bottoms &amp; Jackets</button>' +
+            "</div>";
+          const emptyReset = document.getElementById("dd-empty-reset");
+          if (emptyReset) emptyReset.addEventListener("click", resetFilters);
+          return;
+        }
+
+        gridEl.innerHTML = products
+          .map(function (product) {
+            return (
+              '<article class="product-card">' +
+              '  <div class="product-media">' +
+              '    <span class="product-tag">' + product.tag + "</span>" +
+              '    <img src="' + product.image + '" alt="' + product.alt + '" loading="lazy">' +
+              "  </div>" +
+              '  <div class="product-body">' +
+              '    <span class="product-category-label">' + product.category + "</span>" +
+              '    <h3 class="product-title">' + product.name + "</h3>" +
+              '    <p class="product-meta">' + product.subtitle + "</p>" +
+              '    <div class="product-footer">' +
+              '      <span class="product-price">' + formatPrice(product.price) + "</span>" +
+              '      <button type="button" class="add-cart-btn" data-product-id="' + product.id + '">Add to Cart</button>' +
+              "    </div>" +
+              "  </div>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        gridEl.querySelectorAll(".add-cart-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const found = BOTTOMS_PRODUCTS.find(function (item) {
+              return item.id === btn.dataset.productId;
+            });
+            if (found) addToCart(found, btn);
+          });
+        });
+      }
+
+      function syncFilterButtons() {
+        filterButtons.forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.dataset.category === activeCategory);
+        });
+      }
+
+      function resetFilters() {
+        activeCategory = "All";
+        activeSearch = "";
+        syncFilterButtons();
+        renderProducts();
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCategory = btn.dataset.category || "All";
+          syncFilterButtons();
+          renderProducts();
+        });
+      });
+
+      if (filterResetBtn) {
+        filterResetBtn.addEventListener("click", resetFilters);
+      }
+
+      document.addEventListener("dripdrop:search", function (event) {
+        const query = event.detail && event.detail.query ? event.detail.query.trim() : "";
+        if (!query) return;
+
+        event.preventDefault();
+        activeSearch = query;
+        activeCategory = "All";
+        syncFilterButtons();
+        renderProducts();
+
+        const feedbackEl = document.getElementById("dd-search-feedback");
+        const count = getFilteredProducts().length;
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            count > 0
+              ? 'Found ' + count + ' item(s) in Bottoms & Outerwear for "' + query + '".'
+              : 'No Bottoms & Outerwear matched "' + query + '". Try "cargo", "pants", or "jacket".';
+        }
+
+        const sectionEl = document.getElementById("bottoms-catalog");
+        if (sectionEl) sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      syncFilterButtons();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>
