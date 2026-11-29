@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessories | Drip Drop — Streetwear &amp; Lifestyle</title>
+  <meta name="description" content="Shop Drip Drop streetwear accessories — snapback caps, knit beanies, crossbody bags, canvas totes, sunglasses, chains, belts, and crew socks.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="catalog-main" id="main-content">
+    <div class="page-blob page-blob--left" aria-hidden="true"></div>
+    <div class="page-blob page-blob--right" aria-hidden="true"></div>
+
+    <div class="catalog-container">
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Accessories</span>
+      </nav>
+
+      <!-- Page Hero -->
+      <section class="page-hero" aria-labelledby="accessories-heading">
+        <span class="page-eyebrow">Streetwear Finishers · One Size Fits Most</span>
+        <h1 class="page-title" id="accessories-heading">Accessories Drop</h1>
+        <div class="page-title-underline" aria-hidden="true"></div>
+        <p class="page-subtitle">
+          Complete your fit with Drip Drop headwear, crossbody slings, totes, shades, chains, and everyday utility pieces.
+        </p>
+        <div class="hero-quick-links">
+          <a class="pill-link-btn" href="#accessories-catalog">Browse Accessories</a>
+          <a class="pill-link-btn pill-link-btn--outline" href="search.html">Search Full Store</a>
+        </div>
+      </section>
+
+      <!-- Filter, Search, Sort & Product Grid -->
+      <section id="accessories-catalog" aria-label="Accessories catalog">
+        <div class="toolbar-card">
+          <div class="filter-pills" role="group" aria-label="Filter accessories by type">
+            <button type="button" class="filter-pill is-active" data-acc-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-acc-filter="Headwear" aria-pressed="false">Headwear</button>
+            <button type="button" class="filter-pill" data-acc-filter="Bags" aria-pressed="false">Bags</button>
+            <button type="button" class="filter-pill" data-acc-filter="Eyewear &amp; Jewelry" aria-pressed="false">Eyewear &amp; Jewelry</button>
+            <button type="button" class="filter-pill" data-acc-filter="Belts &amp; Socks" aria-pressed="false">Belts &amp; Socks</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="inline-search-box">
+              <label class="sr-only" for="accessories-search-input">Search accessories</label>
+              <input class="inline-search-input"
+                     id="accessories-search-input"
+                     type="search"
+                     placeholder="Filter accessories (e.g. cap, beanie, bag, chain)...">
+            </div>
+
+            <div class="sort-wrap">
+              <label for="accessories-sort-select">Sort by:</label>
+              <select class="sort-select" id="accessories-sort-select">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p class="results-text" id="accessories-results-count" aria-live="polite">Showing 8 of 8 accessories</p>
+          <button type="button" class="reset-btn" id="accessories-reset-btn" hidden>Reset Filters</button>
+        </div>
+
+        <div class="catalog-grid" id="accessories-grid"></div>
+
+        <div class="dd-empty-state" id="accessories-empty-state" hidden>
+          <h2>No matching accessories found</h2>
+          <p>Try clearing your keyword or switching back to all accessory categories.</p>
+          <button type="button" class="reset-btn" id="accessories-empty-reset">Show All Accessories</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="dd-cart-toast" id="dd-cart-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/accessories.js"></script>
+</body>
+</html>
