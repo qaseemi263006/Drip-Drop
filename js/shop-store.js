@@ -122,13 +122,23 @@
     return saved;
   }
 
+  /**
+   * Normalize a cart item's quantity to an integer in [0, MAX_ITEM_QUANTITY].
+   * Missing/empty quantity defaults to 1; invalid or non-positive values return 0.
+   */
+  function normalizeItemQuantity(item) {
+    if (!item || typeof item !== "object") return 0;
+    const rawQty =
+      item.quantity === undefined || item.quantity === null || item.quantity === ""
+        ? 1
+        : Number(item.quantity);
+    if (!Number.isFinite(rawQty) || rawQty <= 0) return 0;
+    return Math.min(PRICING_CONFIG.MAX_ITEM_QUANTITY, Math.floor(rawQty));
+  }
+
   function getCartCount() {
     return readCart().reduce(function (total, item) {
-      const qty =
-        item.quantity === undefined || item.quantity === null || item.quantity === ""
-          ? 1
-          : Number(item.quantity);
-      return total + (Number.isFinite(qty) && qty > 0 ? qty : 0);
+      return total + normalizeItemQuantity(item);
     }, 0);
   }
 
@@ -239,11 +249,7 @@
 
     list.forEach(function (item) {
       if (!item || typeof item !== "object") return;
-      const rawQty =
-        item.quantity === undefined || item.quantity === null || item.quantity === ""
-          ? 1
-          : Number(item.quantity);
-      const qty = Number.isFinite(rawQty) && rawQty > 0 ? Math.floor(rawQty) : 0;
+      const qty = normalizeItemQuantity(item);
       const price = Number.isFinite(Number(item.price)) && Number(item.price) >= 0
         ? Number(item.price)
         : 0;
