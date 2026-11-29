@@ -1,0 +1,699 @@
+
+/* ==========================================================================
+   Drip Drop — Fragrances Section Stylesheet
+   Dark streetwear aesthetic with lavender, purple and pink accents.
+   ========================================================================== */
+
+:root {
+  --frag-pink: #f7b5d2;
+  --frag-pink-soft: #fde9f2;
+  --frag-cream: #f8f1f7;
+  --frag-surface: #15121e;
+  --frag-surface-alt: #1f192d;
+  --frag-border: rgba(212, 191, 249, 0.28);
+  --frag-font-display: "Rubik Spray Paint", "Permanent Marker", Impact, "Arial Black", sans-serif;
+  --frag-font-accent: "Permanent Marker", "Segoe UI", sans-serif;
+  --frag-font-body: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body.fragrances-theme {
+  font-family: var(--frag-font-body);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(147, 51, 234, 0.24), transparent 34%),
+    radial-gradient(circle at 90% 18%, rgba(247, 181, 210, 0.16), transparent 30%),
+    linear-gradient(180deg, var(--dd-black) 0%, #161022 52%, var(--dd-black) 100%);
+  color: var(--frag-cream);
+}
+
+.frag-container {
+  max-width: var(--dd-max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.frag-display {
+  font-family: var(--frag-font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+}
+
+.frag-checker-strip {
+  height: 10px;
+  background-image:
+    linear-gradient(45deg, rgba(234, 220, 255, 0.2) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(234, 220, 255, 0.2) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(168, 85, 247, 0.28) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(168, 85, 247, 0.28) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border-bottom: 1px solid rgba(212, 191, 249, 0.25);
+}
+
+/* ==========================================================================
+   Fragrance Sub-Navigation & Breadcrumbs
+   ========================================================================== */
+
+.frag-subnav {
+  background-color: rgba(13, 13, 18, 0.92);
+  border-bottom: 1px solid var(--frag-border);
+}
+
+.frag-subnav-inner {
+  max-width: var(--dd-max-width, 1200px);
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.frag-subnav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.frag-subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--dd-radius, 999px);
+  border: 1px solid rgba(212, 191, 249, 0.32);
+  background-color: var(--dd-black-soft);
+  color: var(--dd-lavender);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dd-transition), border-color var(--dd-transition), transform var(--dd-transition);
+}
+
+.frag-subnav-pill:hover {
+  border-color: var(--frag-pink);
+  background-color: rgba(147, 51, 234, 0.25);
+  transform: translateY(-1px);
+}
+
+.frag-subnav-pill.is-active {
+  background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+  border-color: var(--frag-pink);
+  color: var(--dd-white);
+}
+
+.frag-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  color: var(--dd-text-muted);
+}
+
+.frag-breadcrumb a {
+  color: var(--frag-pink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.frag-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.frag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--dd-radius, 999px);
+  border: 1.5px solid var(--frag-pink);
+  background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+  color: var(--dd-white);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dd-transition), filter var(--dd-transition), box-shadow var(--dd-transition);
+}
+
+.frag-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(147, 51, 234, 0.38);
+}
+
+.frag-btn--pink {
+  background: var(--frag-pink);
+  border-color: var(--dd-black);
+  color: var(--dd-black);
+}
+
+.frag-btn--pink:hover {
+  background: #f59dc4;
+  box-shadow: 0 10px 24px rgba(247, 181, 210, 0.3);
+}
+
+.frag-btn--ghost {
+  background: rgba(23, 23, 33, 0.78);
+  border-color: rgba(212, 191, 249, 0.45);
+  color: var(--dd-lavender);
+}
+
+.frag-btn--ghost:hover {
+  background: rgba(147, 51, 234, 0.28);
+  border-color: var(--frag-pink);
+}
+
+/* ==========================================================================
+   Hero Banners
+   Main Shop uses full campaign image.
+   Collection pages retain their compact hero layout.
+   ========================================================================== */
+
+.frag-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  display: block;
+  padding: 0;
+  border-bottom: 2px solid var(--dd-purple);
+  background: #0d0d12;
+}
+
+.frag-hero--compact {
+  min-height: 240px;
+  padding: 2.5rem 0 2.2rem;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(247, 181, 210, 0.22), transparent 42%),
+    radial-gradient(circle at 82% 25%, rgba(168, 85, 247, 0.34), transparent 46%),
+    linear-gradient(135deg, #0d0d12 0%, #241236 55%, #0d0d12 100%);
+}
+
+.frag-hero-bg {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.frag-hero-image-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.frag-hero-bg img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  transition: filter 0.25s ease;
+}
+
+.frag-hero-image-link:hover img {
+  filter: brightness(1.06);
+}
+
+.frag-hero-bg.is-img-missing img {
+  opacity: 0;
+}
+
+.frag-hero-scrim {
+  display: none;
+}
+
+.frag-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.frag-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.9rem;
+  border-radius: var(--dd-radius, 999px);
+  background-color: rgba(247, 181, 210, 0.14);
+  border: 1px solid rgba(247, 181, 210, 0.55);
+  color: var(--frag-pink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.frag-hero-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.15rem, 5vw, 3.7rem);
+  color: var(--dd-white);
+  text-shadow: 3px 3px 0 var(--dd-purple-deep);
+}
+
+.frag-hero-lead {
+  margin: 0 0 1.4rem;
+  font-size: 1.02rem;
+  color: #e6d8f7;
+  max-width: 54ch;
+}
+
+.frag-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Decorative Stars */
+
+.frag-sparkle {
+  position: absolute;
+  z-index: 2;
+  color: var(--frag-pink);
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+  font-size: 1.25rem;
+}
+
+.frag-sparkle--a {
+  top: 1.4rem;
+  right: 9%;
+}
+
+.frag-sparkle--b {
+  bottom: 1.6rem;
+  right: 18%;
+  color: var(--dd-lavender);
+  font-size: 1.6rem;
+}
+
+/* ==========================================================================
+   Graceful Placeholder Fallback
+   ========================================================================== */
+
+.frag-img-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.25), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(247, 181, 210, 0.2), transparent 50%),
+    linear-gradient(155deg, #1b1328 0%, #0f0d16 100%);
+  color: var(--dd-lavender-muted);
+}
+
+.frag-img-fallback svg {
+  width: 44px;
+  height: 44px;
+  color: var(--frag-pink);
+  opacity: 0.85;
+}
+
+.frag-img-fallback span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--dd-lavender);
+}
+
+.frag-img-fallback small {
+  font-size: 0.7rem;
+  color: var(--dd-text-muted);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Section Headings
+   ========================================================================== */
+
+.frag-section {
+  padding: 2.35rem 0;
+}
+
+.frag-section--tight-bottom {
+  padding-bottom: 3rem;
+}
+
+.frag-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.frag-section-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  color: var(--dd-white);
+  text-shadow: 2px 2px 0 var(--dd-purple-deep);
+}
+
+.frag-section-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--dd-text-muted);
+}
+
+/* ==========================================================================
+   Explore Our Fragrances — Category Cards
+   ========================================================================== */
+
+.frag-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.frag-category-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--frag-border);
+  background: linear-gradient(180deg, var(--frag-surface-alt) 0%, var(--frag-surface) 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  transition: transform var(--dd-transition), border-color var(--dd-transition), box-shadow var(--dd-transition);
+}
+
+.frag-category-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--frag-pink);
+  box-shadow: 0 18px 38px rgba(147, 51, 234, 0.28);
+}
+
+.frag-cat-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--frag-border);
+}
+
+.frag-cat-media > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.frag-cat-media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+.frag-category-card:hover .frag-cat-media img {
+  transform: scale(1.04);
+}
+
+.frag-cat-media.is-img-missing img {
+  opacity: 0;
+}
+
+.frag-cat-body {
+  padding: 1.35rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.frag-cat-tag {
+  align-self: flex-start;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--dd-radius, 999px);
+  background-color: rgba(247, 181, 210, 0.14);
+  border: 1px solid rgba(247, 181, 210, 0.45);
+  color: var(--frag-pink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.frag-cat-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--dd-white);
+}
+
+.frag-cat-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--dd-text-muted);
+}
+
+/* ==========================================================================
+   3-Column Product Grid
+   ========================================================================== */
+
+.frag-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.frag-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--frag-border);
+  background: linear-gradient(180deg, var(--frag-surface-alt) 0%, var(--frag-surface) 100%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+  transition: transform var(--dd-transition), border-color var(--dd-transition), box-shadow var(--dd-transition);
+}
+
+.frag-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dd-purple-bright);
+  box-shadow: 0 16px 34px rgba(147, 51, 234, 0.3);
+}
+
+.frag-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-bottom: 1px solid var(--frag-border);
+}
+
+.frag-card-media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+.frag-card:hover .frag-card-media img {
+  transform: scale(1.04);
+}
+
+.frag-card-media.is-img-missing img {
+  opacity: 0;
+}
+
+.frag-card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--dd-radius, 999px);
+  background-color: rgba(13, 13, 18, 0.88);
+  border: 1px solid var(--frag-pink);
+  color: var(--frag-pink);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.frag-card-body {
+  padding: 1.05rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.frag-card-profile {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dd-lavender-muted);
+}
+
+.frag-card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--dd-white);
+}
+
+.frag-card-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #d7caeb;
+  line-height: 1.45;
+}
+
+.frag-card-footer {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.frag-card-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--frag-pink);
+}
+
+.frag-add-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--dd-radius, 999px);
+  border: 1.5px solid var(--frag-pink);
+  background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+  color: var(--dd-white);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter var(--dd-transition), transform var(--dd-transition), background var(--dd-transition);
+}
+
+.frag-add-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.frag-add-btn.is-added {
+  background: var(--frag-pink);
+  color: var(--dd-black);
+  border-color: var(--dd-white);
+}
+
+/* Search Reset Banner */
+
+.frag-search-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 181, 210, 0.45);
+  background-color: rgba(23, 23, 33, 0.85);
+  color: var(--dd-lavender);
+  font-size: 0.9rem;
+}
+
+.frag-search-status[hidden] {
+  display: none;
+}
+
+.frag-empty-box {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 1.25rem;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(212, 191, 249, 0.45);
+  background-color: rgba(23, 23, 33, 0.75);
+  color: var(--dd-lavender);
+}
+
+/* Toast Notification */
+
+.frag-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1100;
+  padding: 0.75rem 1.15rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--frag-pink);
+  background-color: var(--dd-black);
+  color: var(--dd-white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.frag-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .frag-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .frag-hero--compact {
+    min-height: 200px;
+    padding: 2rem 0 1.75rem;
+  }
+
+  .frag-category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .frag-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frag-toast {
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
+  }
+}
