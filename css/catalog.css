@@ -645,3 +645,85 @@
     text-align: center;
   }
 }
+/* ===== DRIP DROP DARK PURPLE THEME — ACCESSORIES ===== */
+
+.catalog-main {
+  background: #0d0d12;
+  color: #f8f1f7;
+}
+
+.page-hero,
+.toolbar-card,
+.dd-empty-state {
+  background: #15121e;
+  color: #f8f1f7;
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.page-title,
+.page-subtitle,
+.dd-empty-state h2,
+.dd-empty-state p {
+  color: #f8f1f7;
+}
+
+.filter-pill {
+  background: #1f192d;
+  color: #f8f1f7;
+  border-color: #9333ea;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background: #9333ea;
+  color: #ffffff;
+}
+
+.inline-search-input,
+.sort-select {
+  background: #1f192d;
+  color: #f8f1f7;
+  border: 1px solid #9333ea;
+}
+
+.inline-search-input::placeholder {
+  color: #c9b8d8;
+}
+
+.dd-details-btn {
+  background: #1f192d;
+  color: #f8f1f7;
+  border-color: #a855f7;
+}
+
+.dd-details-btn:hover {
+  background: #9333ea;
+  color: #ffffff;
+}
+
+.dd-cart-btn.is-added {
+  background: #15121e;
+  color: #f7b5d2;
+}
+
+.dd-empty-state {
+  border-style: dashed;
+}
+
+.dd-cart-toast {
+  background: #15121e;
+  color: #f8f1f7;
+}
+/* Accessories final contrast fixes */
+
+.catalog-main .catalog-count,
+.catalog-main .results-count {
+  color: #d7caeb;
+}
+
+.catalog-grid .product-card,
+.catalog-grid .catalog-card {
+  background: #15121e;
+  color: #f8f1f7;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}

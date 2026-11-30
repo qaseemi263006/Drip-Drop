@@ -709,19 +709,27 @@ input {
    Inspired by Umaima's Fragrance Page
    ========================================================= */
 
+
 :root {
   --dd-black: #0d0d12;
   --dd-black-soft: #15121e;
+
+  /* Light surfaces — keep dark text readable on them */
   --dd-lavender: #eadcff;
-  --dd-lavender-light: #1f192d;
+  --dd-lavender-light: #f6efff;
   --dd-lavender-muted: #f7b5d2;
+
+  /* Purple accents */
   --dd-purple: #9333ea;
   --dd-purple-bright: #a855f7;
   --dd-purple-deep: #6b21a8;
+
+  /* Text */
   --dd-white: #ffffff;
-  --dd-text-dark: #f8f1f7;
-  --dd-text-muted: #d7caeb;
+  --dd-text-dark: #14111d;
+  --dd-text-muted: #6b6078;
 }
+
 
 /* Main website background */
 body {
