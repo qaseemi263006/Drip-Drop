@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Crown Signature Snapback Cap in matte black with white and purple crown emblem">
+  <defs>
+    <linearGradient id="bgCap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6efff"/>
+      <stop offset="100%" stop-color="#eadcff"/>
+    </linearGradient>
+    <linearGradient id="capDome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#222230"/>
+      <stop offset="60%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#07070a"/>
+    </linearGradient>
+    <linearGradient id="capBrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#171721"/>
+      <stop offset="50%" stop-color="#2b1942"/>
+      <stop offset="100%" stop-color="#0d0d12"/>
+    </linearGradient>
+    <filter id="shadowCap" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0d0d12" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgCap)"/>
+  <circle cx="400" cy="410" r="275" fill="#a855f7" opacity="0.14"/>
+  <g filter="url(#shadowCap)">
+    <!-- Top button -->
+    <circle cx="400" cy="212" r="14" fill="#9333ea" stroke="#0d0d12" stroke-width="4"/>
+    <!-- Cap crown dome -->
+    <path d="M180 435 C180 275 280 215 400 215 C520 215 620 275 620 435 Z" fill="url(#capDome)" stroke="#0d0d12" stroke-width="5"/>
+    <!-- Panel seams -->
+    <path d="M400 218 L400 420" stroke="#2c243b" stroke-width="4"/>
+    <path d="M295 245 Q275 330 265 425" fill="none" stroke="#2c243b" stroke-width="3.5"/>
+    <path d="M505 245 Q525 330 535 425" fill="none" stroke="#2c243b" stroke-width="3.5"/>
+    <!-- Snapback flat brim -->
+    <path d="M165 432 Q400 400 635 432 Q665 458 638 492 Q400 540 162 492 Q135 458 165 432 Z" fill="url(#capBrim)" stroke="#0d0d12" stroke-width="5"/>
+    <path d="M192 465 Q400 505 608 465" fill="none" stroke="#a855f7" stroke-width="4" opacity="0.7"/>
+    <!-- Embroidered Drip Drop Crown Logo -->
+    <g transform="translate(400 342)">
+      <path d="M-56 26 L-64 -26 L-26 2 L0 -36 L26 2 L64 -26 L56 26 Z" fill="#ffffff" stroke="#a855f7" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-48 40 H48" stroke="#a855f7" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

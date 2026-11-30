@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results | Drip Drop — Streetwear &amp; Lifestyle</title>
+  <meta name="description" content="Search Drip Drop streetwear products by keyword, category, and price.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="catalog-main" id="main-content">
+    <div class="page-blob page-blob--left" aria-hidden="true"></div>
+    <div class="page-blob page-blob--right" aria-hidden="true"></div>
+
+    <div class="catalog-container">
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Search Results</span>
+      </nav>
+
+      <!-- Search Hero -->
+      <section class="page-hero" aria-labelledby="search-heading">
+        <span class="page-eyebrow">Find Your Vibe</span>
+        <h1 class="page-title" id="search-heading">Search Drip Drop</h1>
+        <div class="page-title-underline" aria-hidden="true"></div>
+        <p class="page-subtitle">
+          Search across hoodies, crop tees, cargo pants, and accessories by product name, style, or keyword.
+        </p>
+
+        <form class="search-hero-form" id="search-page-form" role="search">
+          <label class="sr-only" for="search-page-input">Search Drip Drop catalog</label>
+          <input class="search-hero-input"
+                 id="search-page-input"
+                 type="search"
+                 placeholder="Search hoodie, cap, cargos, crossbody, chain..."
+                 autocomplete="off">
+          <button class="search-hero-btn" type="submit">Search</button>
+          <button class="search-hero-clear" type="button" id="search-page-clear">Clear</button>
+        </form>
+
+        <div class="popular-searches" aria-label="Popular search keywords">
+          <span class="popular-label">Popular:</span>
+          <button type="button" class="search-chip" data-quick-query="hoodie">Hoodie</button>
+          <button type="button" class="search-chip" data-quick-query="cap">Cap</button>
+          <button type="button" class="search-chip" data-quick-query="crossbody">Crossbody</button>
+          <button type="button" class="search-chip" data-quick-query="cargos">Cargos</button>
+          <button type="button" class="search-chip" data-quick-query="beanie">Beanie</button>
+          <button type="button" class="search-chip" data-quick-query="crown">Crown</button>
+        </div>
+      </section>
+
+      <!-- Category Filter, Sort & Results Grid -->
+      <section aria-label="Search results">
+        <div class="toolbar-card">
+          <div class="toolbar-controls">
+            <div class="filter-pills" role="group" aria-label="Filter results by category">
+              <button type="button" class="filter-pill is-active" data-search-cat="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-search-cat="Accessories" aria-pressed="false">Accessories</button>
+              <button type="button" class="filter-pill" data-search-cat="Hoodies" aria-pressed="false">Hoodies</button>
+              <button type="button" class="filter-pill" data-search-cat="Crop Tees" aria-pressed="false">Crop Tees</button>
+              <button type="button" class="filter-pill" data-search-cat="Cargo Pants" aria-pressed="false">Cargo Pants</button>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="search-sort-select">Sort by:</label>
+              <select class="sort-select" id="search-sort-select">
+                <option value="relevance">Relevance</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p class="results-text" id="search-status-text" aria-live="polite">Showing all 14 products in Drip Drop catalog</p>
+          <button type="button" class="reset-btn" id="search-reset-btn" hidden>Show All Products</button>
+        </div>
+
+        <div class="catalog-grid" id="search-results-grid"></div>
+
+        <div class="dd-empty-state" id="search-empty-state" hidden>
+          <h2>No products found</h2>
+          <p id="search-empty-message">Try another keyword or reset filters to view the full catalog.</p>
+          <button type="button" class="reset-btn" id="search-empty-reset">Show All Products</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="dd-cart-toast" id="dd-cart-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Drip Heavyweight Canvas Tote in black with lavender and purple crown print">
+  <defs>
+    <linearGradient id="bgTote" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6efff"/>
+      <stop offset="100%" stop-color="#eadcff"/>
+    </linearGradient>
+    <linearGradient id="toteBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f2b"/>
+      <stop offset="100%" stop-color="#0d0d12"/>
+    </linearGradient>
+    <filter id="shadowTote" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0d0d12" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgTote)"/>
+  <circle cx="400" cy="430" r="275" fill="#9333ea" opacity="0.14"/>
+  <g filter="url(#shadowTote)">
+    <!-- Tote straps -->
+    <path d="M290 295 C290 125 510 125 510 295" fill="none" stroke="#171721" stroke-width="28" stroke-linecap="round"/>
+    <path d="M290 295 C290 125 510 125 510 295" fill="none" stroke="#9333ea" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.65"/>
+    <!-- Tote bag body -->
+    <path d="M205 290 H595 L615 650 Q615 675 590 675 H210 Q185 675 185 650 Z" fill="url(#toteBody)" stroke="#0d0d12" stroke-width="5"/>
+    <!-- Top stitched hem -->
+    <line x1="205" y1="322" x2="595" y2="322" stroke="#a855f7" stroke-width="3" stroke-dasharray="8 8" opacity="0.75"/>
+    <!-- Front Crown Graphic -->
+    <g transform="translate(400 470)">
+      <circle cx="0" cy="0" r="95" fill="#171721" stroke="#a855f7" stroke-width="4"/>
+      <path d="M-46 22 L-54 -22 L-20 4 L0 -32 L20 4 L54 -22 L46 22 Z" fill="#eadcff" stroke="#a855f7" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="-42" y1="38" x2="42" y2="38" stroke="#9333ea" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <text x="400" y="618" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" letter-spacing="4" fill="#eadcff">DRIP DROP</text>
+  </g>
+</svg>
