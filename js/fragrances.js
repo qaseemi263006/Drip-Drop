@@ -288,6 +288,12 @@
     });
   }
 
+  if (window.DripDropUI) window.DripDropUI.registerProducts(
+    WOMEN_UNISEX_FRAGRANCES.concat(MEN_FRAGRANCES).map(item => ({
+      ...item, category: "Fragrances", subtitle: item.profile
+    }))
+  );
+
   function renderFragranceCards(gridEl, products, emptyQuery) {
     if (!gridEl) return;
 
@@ -315,6 +321,7 @@
               <small>Placeholder: ${item.placeholderFile}</small>
             </div>
             <span class="frag-card-badge">${item.badge}</span>
+            ${window.DripDropUI ? window.DripDropUI.heartButton({...item, category:"Fragrances"}) : ""}
             <img src="${item.image}" alt="${item.alt}" loading="lazy" data-frag-img>
           </div>
           <div class="frag-card-body">
@@ -334,6 +341,7 @@
       .join("");
 
     attachImageFallbacks(gridEl);
+    if (window.DripDropUI) window.DripDropUI.bindWishlistButtons(gridEl);
 
     gridEl.querySelectorAll(".frag-add-btn").forEach((btn) => {
       btn.addEventListener("click", () => {

@@ -626,7 +626,7 @@
             <line x1="392" y1="245" x2="366" y2="230" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
           </svg>
           <div class="hero-image-frame">
-            <img src="images/hero-hoodie.jpg"
+            <img src="images/women-drip-puffer.jpg"
                  alt="Black Drip Drop streetwear hoodie featuring the white and lavender crown logo on the chest">
           </div>
         </div>
@@ -726,7 +726,7 @@
           tag: "New Drop",
           subtitle: "Heavyweight 240 GSM cotton · Relaxed fit",
           price: 2499,
-          image: "images/product-tshirt.jpg",
+          image: "images/women-cyber-bow-tee.svg",
           alt: "Black oversized Drip Drop crew-neck T-shirt with white crown emblem on chest"
         },
         {
@@ -737,7 +737,7 @@
           tag: "Bestseller",
           subtitle: "Fleece-lined black pullover · Purple tips",
           price: 5499,
-          image: "images/product-hoodie.jpg",
+          image: "images/women-grafitti-hoodie.jpg",
           alt: "Black Drip Drop pullover hoodie with white crown logo and vibrant purple drawstring tips"
         },
         {
@@ -748,7 +748,7 @@
           tag: "Limited",
           subtitle: "Structured cotton twill · Embroidered crown",
           price: 1799,
-          image: "images/product-cap.jpg",
+          image: "images/acc-crown-cap.svg",
           alt: "Matte black Drip Drop snapback cap featuring a white embroidered crown emblem"
         },
         {
@@ -790,6 +790,7 @@
           defaultVisible: false
         }
       ];
+      if (window.DripDropUI) window.DripDropUI.registerProducts(NEW_ARRIVALS.map(p => ({...p, category:p.category || "Product"})));
 
       let activeCategory = "";
       let activeSearch = "";
@@ -937,6 +938,7 @@
               : product.name;
             const mediaContent = `
               <span class="product-tag">${product.tag}</span>
+              ${window.DripDropUI ? window.DripDropUI.heartButton(product) : ""}
               <img src="${product.image}" alt="${product.alt}" loading="lazy">
             `;
             const mediaMarkup = product.href
@@ -972,6 +974,7 @@
           });
         });
 
+        if (window.DripDropUI) window.DripDropUI.bindWishlistButtons(gridEl);
         gridEl.querySelectorAll(".add-cart-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const product = NEW_ARRIVALS.find(function (item) {

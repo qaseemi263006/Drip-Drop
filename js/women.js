@@ -647,7 +647,10 @@
   }
 
   function getWishlist() {
-    return readStorageArray(STORAGE_KEYS.WISHLIST);
+    try {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || "[]");
+      return Array.isArray(list) ? list.map((item) => typeof item === "string" ? item : item && item.id).filter(Boolean) : [];
+    } catch { return []; }
   }
 
   function isWishlisted(productId) {
@@ -655,21 +658,18 @@
   }
 
   function toggleWishlist(productId) {
+    const product = WOMEN_PRODUCTS.find((item) => item.id === productId);
+    if (window.DripDropUI && product) {
+      const added = window.DripDropUI.toggleWishlist(product);
+      updateWishlistIndicators();
+      return added;
+    }
     const list = getWishlist();
     const index = list.indexOf(productId);
-    let added = false;
-
-    if (index === -1) {
-      list.push(productId);
-      added = true;
-    } else {
-      list.splice(index, 1);
-      added = false;
-    }
-
+    if (index >= 0) list.splice(index, 1); else list.push(productId);
     writeStorageArray(STORAGE_KEYS.WISHLIST, list);
     updateWishlistIndicators();
-    return added;
+    return index < 0;
   }
 
   function setSelectedProductId(productId) {
@@ -864,27 +864,23 @@ function updateWishlistIndicators() {
     ensureSharedOverlays();
     const modal = document.getElementById("dd-wishlist-modal");
     const listEl = document.getElementById("dd-wishlist-drawer-list");
-    const savedIds = getWishlist();
-
-    if (savedIds.length === 0) {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || "[]"); } catch {}
+    saved = Array.isArray(saved) ? saved : [];
+    if (!saved.length) {
       listEl.innerHTML = `<p>No saved items yet. Tap the ♡ icon on any piece to save your favorites!</p>`;
     } else {
-      listEl.innerHTML = savedIds
-        .map((id) => {
-          const p = getProductById(id);
-          return `
-            <div class="dd-drawer-item">
-              <img src="${p.image}" alt="${p.alt}">
-              <div>
-                <h4><a href="product-detail.html?id=${p.id}">${p.name}</a></h4>
-                <p>${formatRs(p.price)} · ${p.category}</p>
-              </div>
-              <button type="button" class="dd-drawer-remove" data-remove-wish="${p.id}">Remove</button>
-            </div>
-          `;
-        })
-        .join("");
-
+      listEl.innerHTML = saved.map((entry) => {
+        const p = typeof entry === "string" ? WOMEN_PRODUCTS.find((item) => item.id === entry) : entry;
+        if (!p) return "";
+        const image = p.image || "";
+        const category = p.category || "Product";
+        return `<div class="dd-drawer-item">
+          ${image ? `<img src="${image}" alt="${p.alt || p.name || "Product"}">` : ""}
+          <div><h4>${p.name || p.id}</h4><p>${formatRs(p.price || 0)} · ${category}</p></div>
+          <button type="button" class="dd-drawer-remove" data-remove-wish="${p.id}">Remove</button>
+        </div>`;
+      }).join("");
       listEl.querySelectorAll("[data-remove-wish]").forEach((btn) => {
         btn.addEventListener("click", () => {
           toggleWishlist(btn.dataset.removeWish);
@@ -893,7 +889,6 @@ function updateWishlistIndicators() {
         });
       });
     }
-
     modal.hidden = false;
   }
 

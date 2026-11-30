@@ -689,6 +689,7 @@
           alt: "Royal purple Drip Drop fleece sweatshirt with black ribbed hem"
         }
       ];
+      if (window.DripDropUI) window.DripDropUI.registerProducts(TOPS_PRODUCTS);
 
       const VALID_CATEGORIES = ["All", "T-Shirts", "Hoodies", "Sweatshirts"];
       let activeCategory = "All";
@@ -821,6 +822,7 @@
               '<article class="product-card">' +
               '  <div class="product-media">' +
               '    <span class="product-tag">' + product.tag + "</span>" +
+              (window.DripDropUI ? window.DripDropUI.heartButton(product) : "") +
               '    <img src="' + product.image + '" alt="' + product.alt + '" loading="lazy">' +
               "  </div>" +
               '  <div class="product-body">' +
@@ -837,6 +839,7 @@
           })
           .join("");
 
+        if (window.DripDropUI) window.DripDropUI.bindWishlistButtons(gridEl);
         gridEl.querySelectorAll(".add-cart-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const found = TOPS_PRODUCTS.find(function (item) {
