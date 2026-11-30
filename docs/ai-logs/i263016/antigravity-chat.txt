@@ -1,0 +1,58 @@
+﻿/add-dir
+
+--------------------
+
+/logout
+
+--------------------
+
+We are working on Student 5's assigned pages for the Drip Drop IICT project, branch i263016.
+
+--------------------
+
+Assigned pages:
+1. Accessories
+2. Product Details
+
+--------------------
+
+3. Search Results
+
+First inspect the existing repository, index.html, shared CSS, JavaScript, pages and images. Verify the current branch is i263016 and check whether it is behind origin/main.
+
+--------------------
+
+Identify existing files related to the three assigned pages, especially product-detail.html. Check existing navigation links, product data, search functionality and shared header/footer integration.
+
+--------------------
+
+Suggest a simple implementation plan for all three pages using HTML5, CSS3 and vanilla JavaScript, matching the existing black, lavender and purple theme.
+
+Do not create, modify, overwrite or delete any files yet. Do not merge, commit or push. Report your findings and wait for approval.
+
+--------------------
+
+First fetch origin and update branch i263016 using a fast-forward-only merge from origin/main. If this fails, stop and report the issue.
+
+--------------------
+
+Create the Accessories and Search Results pages using the existing Drip Drop theme, shared header, footer, CSS and JavaScript.
+
+--------------------
+
+Include responsive product cards, category filters, prices, sorting, search and cart integration using the existing cart format.
+
+For the existing product-detail.html, preserve all current functionality and Women's Collection links. Propose the necessary changes separately and wait for approval before editing it.
+
+--------------------
+
+Do not modify index.html, shared style.css, main.js, women.css, women.js or other members' pages. Use page-specific CSS and JavaScript only where necessary.
+
+Keep the code simple and suitable for a first-semester university student. Do not commit, push or switch branches. Report all changes after implementation.
+
+--------------------
+
+Proceed with the proposed minimal Product Details implementation. Preserve all existing Women's Collection functionality and product links. Support Accessories products with correct images, prices, descriptions, quantity selection, One Size options and cart functionality. Keep women.js, women.css, main.js and shared style.css unchanged. Only modify product-detail.html where necessary and create product-detail-addons.js. Test existing and new product links. Do not commit or push automatically.
+
+--------------------
+
