@@ -150,7 +150,6 @@
     const wishlistHref = `${prefix}pages/wishlist.html`;
     const wishlistAriaCurrent = currentFile === "wishlist.html" ? ' aria-current="page"' : "";
     const cartHref = `${prefix}pages/cart.html`;
-    const wishlistHref = `${prefix}pages/wishlist.html`;
 
     const cartCount = getCartCount();
     const wishlistCount = getWishlistCount();
@@ -241,7 +240,7 @@
             <span class="cart-badge wishlist-badge"
                   id="dd-wishlist-badge">
               ${wishlistCount}
-            </span> main
+            </span>
           </a>
 
           <a class="icon-btn desktop-only-action"
@@ -335,41 +334,16 @@
             Search
           </button>
 <a class="mobile-action-pill" href="${wishlistHref}"${wishlistAriaCurrent}>
-  <span>Wishlist</span>
+  <span>Wishlist (<span id="dd-mobile-wishlist-count">${wishlistCount}</span>)</span>
 </a>
 <a class="mobile-action-pill" href="${cartHref}">
   <span>Cart (<span id="dd-mobile-cart-count">${cartCount}</span>)</span>
 </a>
         </div>
-      </div>
-    `;
-  } main
-
-          <a class="mobile-action-pill" href="${wishlistHref}">
-            Wishlist (<span id="dd-mobile-wishlist-count">${wishlistCount}</span>)
-          </a>
-<p class="footer-tagline">Wear the Vibe. Bold streetwear &amp; signature style.</p>
         </div>
-
-        <div>
-          <h2 class="footer-heading">Quick Links</h2>
-          <ul class="footer-links">
-            <li><a class="footer-link" href="${prefix}index.html">Home</a></li>
-            <li><a class="footer-link" href="${prefix}pages/about.html">About Us</a></li>
-            <li><a class="footer-link" href="${prefix}pages/contact.html">Contact Us</a></li>
-            <li><a class="footer-link" href="${prefix}pages/wishlist.html">Wishlist</a></li>
-            <li><a class="footer-link" href="${prefix}pages/cart.html">Cart</a></li>
-          </ul>
-        </div> main
-
-          <a class="mobile-action-pill" href="${cartHref}">
-            Cart (<span id="dd-mobile-cart-count">${cartCount}</span>)
-          </a>
-
-        </div>
-      </div>
     `;
-  } 
+  }
+
   function updateCartBadge() {
     const count = getCartCount();
     const cartLink = document.getElementById("dd-cart-link");
@@ -544,7 +518,7 @@
         <div>
           <h2 class="footer-heading">Shop All</h2>
           <ul class="footer-links">
-            <li><a class="footer-link" href="${prefix}pages/men.html">Men</a></li>
+            <li><a class="footer-link" href="${prefix}pages/mens-shop.html">Men</a></li>
             <li><a class="footer-link" href="${prefix}pages/women.html">Women</a></li>
             <li><a class="footer-link" href="${prefix}pages/fragrances.html">Fragrances</a></li>
             <li><a class="footer-link" href="${prefix}pages/accessories.html">Accessories</a></li>

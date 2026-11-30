@@ -858,7 +858,7 @@ function updateWishlistIndicators() {
   ) {
     window.DripDropUI.updateWishlistBadge();
   }
-} main
+}
 
   function openWishlistDrawer() {
     ensureSharedOverlays();
@@ -952,51 +952,43 @@ function updateWishlistIndicators() {
     });
   }
 
-/* ========================================================================
-   5. Shared Header / Footer Enhancements
-   ======================================================================== */
-function enhanceSharedHeaderAndFooter() {
+  /* ========================================================================
+     5. Shared Header / Footer Enhancements
+     ======================================================================== */
+  function enhanceSharedHeaderAndFooter() {
+    // Connect the Wishlist button inside the Women subnav.
+    const subnavWishBtn = document.getElementById("dd-subnav-wishlist-btn");
+    if (subnavWishBtn) {
+      subnavWishBtn.addEventListener("click", openWishlistDrawer);
+    }
 
-  // Connect the Wishlist button inside the Women subnav
-  const subnavWishBtn = document.getElementById("dd-subnav-wishlist-btn");
+    // Add the required AI-image disclosure when this page uses raster images.
+    const footerEl = document.getElementById("site-footer");
+    const aiImagePattern = /images\/.*\.(jpg|jpeg|png|webp)$/i;
+    const usesAiImages =
+      Array.from(document.images).some((img) =>
+        aiImagePattern.test(img.getAttribute("src") || "")
+      ) || WOMEN_PRODUCTS.some((product) => aiImagePattern.test(product.image));
 
-  if (subnavWishBtn) {
-    subnavWishBtn.addEventListener("click", openWishlistDrawer);
-  }
-}
+    if (footerEl && usesAiImages && !footerEl.querySelector(".footer-ai-disclosure")) {
+      const disclosure = document.createElement("p");
+      disclosure.className = "footer-ai-disclosure";
+      disclosure.textContent = AI_GENERATED_DISCLOSURE;
+      footerEl.appendChild(disclosure);
+    }
 
-// Footer Women link is handled by shared main.js main
-
-  // Footer Women link is handled by shared main.js
-
-// 4. Auto-detect AI-generated raster images in images/ and inject required footer disclosure
-const footerEl = document.getElementById("site-footer");
-const aiImagePattern = /images\/.*\.(jpg|jpeg|png|webp)$/i;
-
-const usesAiImages =
-  Array.from(document.images).some((img) =>
-    aiImagePattern.test(img.getAttribute("src") || "")
-  ) ||
-  WOMEN_PRODUCTS.some((p) => aiImagePattern.test(p.image));
-
-if (footerEl && usesAiImages && !footerEl.querySelector(".footer-ai-disclosure")) {
-  const disclosure = document.createElement("p");
-  disclosure.className = "footer-ai-disclosure";
-  disclosure.textContent = AI_GENERATED_DISCLOSURE;
-  footerEl.appendChild(disclosure);
-}
-
-    // 5. Enhance Newsletter form with live email validation as user types
+    // Add live email validation to the shared newsletter form.
     const emailInput = document.getElementById("dd-newsletter-email");
     const statusEl = document.getElementById("dd-newsletter-status");
     if (emailInput && statusEl) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       emailInput.addEventListener("input", () => {
-        const val = emailInput.value.trim();
+        const value = emailInput.value.trim();
         statusEl.classList.remove("is-error", "is-success");
-        if (!val) {
+
+        if (!value) {
           statusEl.textContent = "";
-        } else if (!emailRegex.test(val)) {
+        } else if (!emailRegex.test(value)) {
           statusEl.textContent = "Enter a valid email (e.g. vibe@dripdrop.pk).";
           statusEl.classList.add("is-error");
         } else {
