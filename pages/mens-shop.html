@@ -934,6 +934,7 @@
           alt: "Obsidian black streetwear bomber jacket with purple zip detail"
         }
       ];
+      if (window.DripDropUI) window.DripDropUI.registerProducts(FEATURED_PRODUCTS);
 
       let activeGroup = "All";
       let activeSearch = "";
@@ -1058,6 +1059,7 @@
               '<article class="product-card">' +
               '  <div class="product-media">' +
               '    <span class="product-tag">' + product.tag + "</span>" +
+              (window.DripDropUI ? window.DripDropUI.heartButton(product) : "") +
               '    <img src="' + product.image + '" alt="' + product.alt + '" loading="lazy">' +
               "  </div>" +
               '  <div class="product-body">' +
@@ -1074,6 +1076,7 @@
           })
           .join("");
 
+        if (window.DripDropUI) window.DripDropUI.bindWishlistButtons(gridEl);
         gridEl.querySelectorAll(".add-cart-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const found = FEATURED_PRODUCTS.find(function (item) {

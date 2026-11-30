@@ -312,6 +312,7 @@
       '<article class="dd-product-card">' +
         '<div class="dd-product-media">' +
           '<span class="dd-product-tag">' + safeTag + "</span>" +
+          (window.DripDropUI ? window.DripDropUI.heartButton(product) : "") +
           catBadge +
           '<a href="product-detail.html?id=' + safeId + '" data-detail-id="' + safeId + '">' +
             '<img src="' + safeImg + '" alt="' + safeAlt + '" loading="lazy">' +
@@ -338,6 +339,7 @@
 
   function bindCardActions(containerEl) {
     if (!containerEl) return;
+    if (window.DripDropUI) window.DripDropUI.bindWishlistButtons(containerEl);
 
     containerEl.querySelectorAll("[data-add-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
