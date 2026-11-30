@@ -123,8 +123,15 @@
     else {
       list.push({
         id: String(product.id), name: product.name || "Drip Drop Product",
-        price: Number(product.price) || 0,
-        image: product.image ? (String(product.image).startsWith("data:") || String(product.image).startsWith("http") ? product.image : new URL(product.image, window.location.href).href) : "",
+       price: Number(String(product.price || 0).replace(/[^\d.]/g, "")) || 0,
+       image: product.image
+  ? (/^(data:|https?:|blob:)/i.test(String(product.image))
+      ? String(product.image)
+      : new URL(
+          String(product.image).replace(/^(\.\.\/)+/, "").replace(/^\/+/, ""),
+          new URL(getBasePrefix(), window.location.href)
+        ).href)
+  : "",
         category: product.category || product.group || "Product",
         subtitle: product.subtitle || "", alt: product.alt || product.name || ""
       });
