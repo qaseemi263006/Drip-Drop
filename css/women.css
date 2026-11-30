@@ -1923,3 +1923,130 @@ body.women-theme {
     max-width: none;
   }
 }
+/* ===== DRIP DROP DARK PURPLE THEME — WOMEN ===== */
+
+body {
+  background: #0d0d12 !important;
+  color: #f8f1f7 !important;
+}
+
+.women-hero-grid,
+.hero-spotlight-card,
+.look-card,
+.fabric-grid > *,
+.reviews-list > * {
+  background-color: #15121e;
+  color: #f8f1f7;
+}
+
+.women-hero-grid h1,
+.women-hero-grid h2,
+.women-hero-grid p,
+.product-grid h3,
+.product-grid p {
+  color: #f8f1f7;
+}
+
+.dd-modal-card.is-confirm-modal {
+  background: #15121e;
+  color: #f8f1f7;
+  border-color: #a855f7;
+}
+
+.dd-confirm-details,
+.dd-drawer-item {
+  background: #1f192d;
+  color: #f8f1f7;
+}
+
+.dd-confirm-details strong,
+.dd-drawer-item p {
+  color: #d7caeb;
+}
+
+.dd-drawer-remove {
+  background: #9333ea;
+  color: #ffffff;
+  border-color: #a855f7;
+}
+
+.dd-toast {
+  background: #15121e;
+  color: #f8f1f7;
+  border-color: #a855f7;
+}
+/* Women's page — final dark theme fixes */
+
+.product-grid > * {
+  background: #15121e !important;
+  color: #f8f1f7 !important;
+  border-color: rgba(168, 85, 247, 0.4) !important;
+}
+
+.product-grid > * h3,
+.product-grid > * p,
+.product-grid > * span,
+.product-grid > * label {
+  color: #f8f1f7 !important;
+}
+
+.product-grid > * .price {
+  color: #f7b5d2 !important;
+}
+
+.product-grid > * button {
+  color: #f8f1f7;
+}
+
+.product-grid > * input,
+.product-grid > * select {
+  background: #1f192d;
+  color: #ffffff;
+}
+
+.collection-toolbar,
+.filter-toolbar,
+.filter-panel {
+  background: #15121e !important;
+  color: #f8f1f7 !important;
+  border-color: #9333ea !important;
+}
+.product-grid > * button {
+  background: #1f192d !important;
+  color: #f8f1f7 !important;
+  border: 1px solid #a855f7 !important;
+}
+
+.product-grid > * button:hover {
+  background: #9333ea !important;
+  color: #ffffff !important;
+}
+/* Product Detail — Dark Purple Theme */
+
+.product-detail,
+.detail-layout,
+.detail-info,
+.product-info,
+.product-summary {
+  background: #15121e !important;
+  color: #f8f1f7 !important;
+  border-color: #9333ea !important;
+}
+
+.product-detail h1,
+.product-detail h2,
+.product-detail p,
+.detail-layout h1,
+.detail-layout p {
+  color: #f8f1f7 !important;
+}
+
+.detail-layout hr {
+  border-color: #0d0d12 !important;
+}
+
+.detail-layout button {
+  background: #1f192d;
+  color: #f8f1f7;
+  border-color: #9333ea;
+}
