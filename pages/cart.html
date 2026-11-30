@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Drip Drop — Wear the Vibe</title>
+  <meta name="description" content="Review items in your Drip Drop shopping cart, adjust quantities, save favorites to your wishlist, or proceed to checkout.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/shop-pages.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="shop-main" id="main-content">
+    <div class="shop-container">
+      <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+        <div class="breadcrumb-trail">
+          <a class="breadcrumb-link" href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" aria-current="page">Shopping Cart</span>
+        </div>
+        <a class="breadcrumb-link" href="wishlist.html">View Wishlist &rarr;</a>
+      </nav>
+
+      <header class="shop-page-header">
+        <h1 class="section-pill-heading" id="cart-heading">Shopping Cart</h1>
+        <p class="shop-page-subtitle">
+          Review your selected Drip Drop pieces, update quantities, or save items to your wishlist before checkout.
+        </p>
+      </header>
+
+      <!-- Toolbar shown when cart has items -->
+      <section class="shop-toolbar" id="dd-cart-toolbar" aria-label="Cart actions" hidden>
+        <div class="shop-count-pill">
+          <span class="shop-count-badge" id="dd-cart-count-badge">0</span>
+          <span id="dd-cart-count-label">Items in Cart</span>
+        </div>
+
+        <div class="shop-toolbar-actions">
+          <a class="dd-btn dd-btn-outline dd-btn-sm" href="../index.html#new-arrivals">
+            Continue Shopping
+          </a>
+          <button type="button" class="dd-btn dd-btn-danger dd-btn-sm" id="dd-clear-cart-btn">
+            Clear Cart
+          </button>
+        </div>
+      </section>
+
+      <!-- Cart Items + Summary / Empty State -->
+      <section aria-labelledby="cart-heading">
+        <div id="dd-cart-content" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="shop-toast" id="dd-shop-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/shop-store.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const store = window.DripDropStore;
+      if (!store) return;
+
+      const contentEl = document.getElementById("dd-cart-content");
+      const toolbarEl = document.getElementById("dd-cart-toolbar");
+      const countBadgeEl = document.getElementById("dd-cart-count-badge");
+      const countLabelEl = document.getElementById("dd-cart-count-label");
+      const clearCartBtn = document.getElementById("dd-clear-cart-btn");
+      const toastEl = document.getElementById("dd-shop-toast");
+
+      function getFallbackCrownMarkup() {
+        return `
+          <div class="product-media-fallback">
+            <svg viewBox="0 0 40 30" fill="none" aria-hidden="true">
+              <path d="M4 23L2 7L12 15L20 4L28 15L38 7L36 23H4Z"
+                    stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M6 27H34" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>Drip Drop</span>
+          </div>
+        `;
+      }
+
+      function getNormalizedQty(item) {
+        const raw =
+          item && item.quantity !== undefined && item.quantity !== null && item.quantity !== ""
+            ? Number(item.quantity)
+            : 1;
+        return Number.isFinite(raw) && raw > 0
+          ? Math.min(store.PRICING_CONFIG.MAX_ITEM_QUANTITY, Math.floor(raw))
+          : 1;
+      }
+
+      function getEmptyCartMarkup() {
+        const wishlistCount = store.readWishlist().length;
+        const wishlistBtn = wishlistCount > 0
+          ? `<a class="dd-btn dd-btn-outline" href="wishlist.html">View Wishlist (${wishlistCount})</a>`
+          : "";
+
+        return `
+          <div class="shop-empty-state">
+            <div class="shop-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="20" r="1.5"></circle>
+                <circle cx="18" cy="20" r="1.5"></circle>
+                <path d="M2 3H5L7.4 14.5A1.5 1.5 0 0 0 8.9 15.7H18.4A1.5 1.5 0 0 0 19.9 14.5L21 7H6"></path>
+              </svg>
+            </div>
+            <h2 class="shop-empty-title">Your shopping cart is empty</h2>
+            <p class="shop-empty-copy">
+              Looks like you haven't added any Drip Drop streetwear pieces yet. Explore our latest drops to get started.
+            </p>
+            <div class="shop-empty-actions">
+              <a class="dd-btn dd-btn-primary" href="../index.html#new-arrivals">Continue Shopping</a>
+              ${wishlistBtn}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildCartItemMarkup(item) {
+        const safeId = store.escapeHtml(item.id);
+        const safeName = store.escapeHtml(item.name || "Drip Drop Item");
+        const unitPrice = Number.isFinite(Number(item.price)) && Number(item.price) >= 0
+          ? Number(item.price)
+          : 0;
+        const qty = getNormalizedQty(item);
+        const lineTotal = unitPrice * qty;
+        const resolvedImg = store.resolveAssetPath(item.image || "");
+
+        const mediaContent = resolvedImg
+          ? `<img src="${store.escapeHtml(resolvedImg)}" alt="${safeName}" loading="lazy" data-fallback-img="true">`
+          : getFallbackCrownMarkup();
+
+        return `
+          <article class="cart-item-card" data-cart-id="${safeId}">
+            <div class="cart-item-media">
+              ${mediaContent}
+            </div>
+
+            <div class="cart-item-details">
+              <div class="cart-item-top">
+                <h2 class="cart-item-title">${safeName}</h2>
+                <span class="cart-item-line-total">${store.formatPrice(lineTotal)}</span>
+              </div>
+
+              <p class="cart-item-unit-price">Unit price: ${store.formatPrice(unitPrice)}</p>
+
+              <div class="cart-item-controls">
+                <div class="qty-stepper" role="group" aria-label="Quantity for ${safeName}">
+                  <button type="button"
+                          class="qty-btn"
+                          data-action="decrease"
+                          data-product-id="${safeId}"
+                          aria-label="Decrease quantity of ${safeName}"
+                          ${qty <= 1 ? "disabled" : ""}>&minus;</button>
+                  <input type="number"
+                         class="qty-input"
+                         min="1"
+                         max="${store.PRICING_CONFIG.MAX_ITEM_QUANTITY}"
+                         value="${qty}"
+                         data-action="set-qty"
+                         data-product-id="${safeId}"
+                         aria-label="Quantity for ${safeName}">
+                  <button type="button"
+                          class="qty-btn"
+                          data-action="increase"
+                          data-product-id="${safeId}"
+                          aria-label="Increase quantity of ${safeName}"
+                          ${qty >= store.PRICING_CONFIG.MAX_ITEM_QUANTITY ? "disabled" : ""}>+</button>
+                </div>
+
+                <div class="cart-item-actions">
+                  <button type="button"
+                          class="dd-btn dd-btn-outline dd-btn-sm"
+                          data-action="save-to-wishlist"
+                          data-product-id="${safeId}">
+                    Save to Wishlist
+                  </button>
+                  <button type="button"
+                          class="dd-btn dd-btn-danger dd-btn-sm"
+                          data-action="remove"
+                          data-product-id="${safeId}"
+                          aria-label="Remove ${safeName} from cart">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function buildSummaryMarkup(totals) {
+        const shippingText = totals.isFreeShipping ? "Free" : store.formatPrice(totals.shipping);
+        const shippingNotice = totals.isFreeShipping
+          ? `<div class="shipping-notice is-free">Free standard shipping unlocked (orders ${store.formatPrice(totals.freeShippingThreshold)}+).</div>`
+          : `<div class="shipping-notice">Add ${store.formatPrice(totals.amountToFreeShipping)} more to unlock free standard shipping (${store.formatPrice(totals.freeShippingThreshold)}+).</div>`;
+
+        return `
+          <aside class="shop-panel cart-summary-card" aria-label="Order summary">
+            <h2 class="summary-heading">Order Summary</h2>
+            ${shippingNotice}
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal (${totals.itemCount} ${totals.itemCount === 1 ? "item" : "items"})</span>
+                <span class="summary-row-value" id="dd-summary-subtotal">${store.formatPrice(totals.subtotal)}</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Estimated Shipping</span>
+                <span class="summary-row-value${totals.isFreeShipping ? " is-free" : ""}" id="dd-summary-shipping">${shippingText}</span>
+              </div>
+
+              <hr class="summary-divider">
+
+              <div class="summary-total-row">
+                <span>Total</span>
+                <span class="summary-total-value" id="dd-summary-total">${store.formatPrice(totals.total)}</span>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <a class="dd-btn dd-btn-primary" id="dd-proceed-checkout-btn" href="checkout.html">
+                Proceed to Checkout
+              </a>
+              <a class="dd-btn dd-btn-outline" href="../index.html#new-arrivals">
+                Continue Shopping
+              </a>
+            </div>
+          </aside>
+        `;
+      }
+
+      function attachImageFallbacks() {
+        if (!contentEl) return;
+
+        function replaceWithFallback(img) {
+          const mediaBox = img.parentElement;
+          if (!mediaBox) return;
+          img.remove();
+          mediaBox.insertAdjacentHTML("beforeend", getFallbackCrownMarkup());
+        }
+
+        contentEl.querySelectorAll('img[data-fallback-img="true"]').forEach(function (img) {
+          if (img.complete && img.naturalWidth === 0) {
+            replaceWithFallback(img);
+            return;
+          }
+          img.addEventListener("error", function () {
+            replaceWithFallback(img);
+          }, { once: true });
+        });
+      }
+
+      function renderCart() {
+        const items = store.readCart();
+        const totals = store.calculateCartTotals(items);
+
+        if (toolbarEl) {
+          toolbarEl.hidden = items.length === 0;
+        }
+        if (countBadgeEl) {
+          countBadgeEl.textContent = String(totals.itemCount);
+        }
+        if (countLabelEl) {
+          countLabelEl.textContent = totals.itemCount === 1 ? "Item in Cart" : "Items in Cart";
+        }
+
+        if (!contentEl) return;
+
+        if (items.length === 0) {
+          contentEl.innerHTML = getEmptyCartMarkup();
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="cart-layout">
+            <div class="cart-items-list">
+              ${items.map(buildCartItemMarkup).join("")}
+            </div>
+            ${buildSummaryMarkup(totals)}
+          </div>
+        `;
+        attachImageFallbacks();
+      }
+
+      if (contentEl) {
+        contentEl.addEventListener("click", function (event) {
+          const btn = event.target.closest("button[data-action]");
+          if (!btn) return;
+
+          const action = btn.dataset.action;
+          const productId = btn.dataset.productId;
+          if (!productId) return;
+
+          const items = store.readCart();
+          const target = items.find(function (item) {
+            return String(item.id) === String(productId);
+          });
+          if (!target) return;
+
+          const currentQty = getNormalizedQty(target);
+
+          if (action === "increase") {
+            store.updateCartItemQuantity(productId, currentQty + 1);
+            renderCart();
+          } else if (action === "decrease") {
+            if (currentQty > 1) {
+              store.updateCartItemQuantity(productId, currentQty - 1);
+              renderCart();
+            }
+          } else if (action === "remove") {
+            store.removeFromCart(productId);
+            renderCart();
+            store.showToast(target.name + " removed from cart.", toastEl);
+          } else if (action === "save-to-wishlist") {
+            const result = store.moveCartItemToWishlist(productId);
+            renderCart();
+            if (result.movedItem) {
+              const msg = result.addedToWishlist
+                ? result.movedItem.name + " saved to wishlist."
+                : result.movedItem.name + " is already in your wishlist (removed from cart).";
+              store.showToast(msg, toastEl);
+            }
+          }
+        });
+
+        contentEl.addEventListener("change", function (event) {
+          const input = event.target.closest('input[data-action="set-qty"]');
+          if (!input) return;
+
+          const productId = input.dataset.productId;
+          if (!productId) return;
+
+          const parsed = Math.floor(Number(input.value));
+          const safeQty = Number.isFinite(parsed) && parsed >= 1
+            ? Math.min(store.PRICING_CONFIG.MAX_ITEM_QUANTITY, parsed)
+            : 1;
+
+          store.updateCartItemQuantity(productId, safeQty);
+          renderCart();
+        });
+      }
+
+      if (clearCartBtn) {
+        clearCartBtn.addEventListener("click", function () {
+          if (store.readCart().length === 0) return;
+          store.clearCart();
+          renderCart();
+          store.showToast("Shopping cart cleared.", toastEl);
+        });
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (
+          event.key === store.STORAGE_KEYS.CART ||
+          event.key === store.STORAGE_KEYS.WISHLIST
+        ) {
+          renderCart();
+        }
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

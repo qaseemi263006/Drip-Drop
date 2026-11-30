@@ -85,6 +85,15 @@
     `;
   }
 
+  function getWishlistSvg() {
+    return `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    `;
+  }
+
   function getCartSvg() {
     return `
       <svg viewBox="0 0 24 24" fill="none"
@@ -138,6 +147,8 @@
       { label: "Contact Us", href: `${prefix}pages/contact.html`, file: "contact.html" },
     ];
 
+    const wishlistHref = `${prefix}pages/wishlist.html`;
+    const wishlistAriaCurrent = currentFile === "wishlist.html" ? ' aria-current="page"' : "";
     const cartHref = `${prefix}pages/cart.html`;
     const wishlistHref = `${prefix}pages/wishlist.html`;
 
@@ -225,12 +236,12 @@
           <a class="icon-btn desktop-only-action"
              id="dd-wishlist-link"
              href="${wishlistHref}"
-             aria-label="Wishlist (${wishlistCount} items)">
+             aria-label="Wishlist (${wishlistCount} items)"${wishlistAriaCurrent}>
             ${getWishlistSvg()}
             <span class="cart-badge wishlist-badge"
                   id="dd-wishlist-badge">
               ${wishlistCount}
-            </span>
+            </span> main
           </a>
 
           <a class="icon-btn desktop-only-action"
@@ -323,10 +334,33 @@
                   id="dd-mobile-search-btn">
             Search
           </button>
+<a class="mobile-action-pill" href="${wishlistHref}"${wishlistAriaCurrent}>
+  <span>Wishlist</span>
+</a>
+<a class="mobile-action-pill" href="${cartHref}">
+  <span>Cart (<span id="dd-mobile-cart-count">${cartCount}</span>)</span>
+</a>
+        </div>
+      </div>
+    `;
+  } main
 
           <a class="mobile-action-pill" href="${wishlistHref}">
             Wishlist (<span id="dd-mobile-wishlist-count">${wishlistCount}</span>)
           </a>
+<p class="footer-tagline">Wear the Vibe. Bold streetwear &amp; signature style.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="${prefix}index.html">Home</a></li>
+            <li><a class="footer-link" href="${prefix}pages/about.html">About Us</a></li>
+            <li><a class="footer-link" href="${prefix}pages/contact.html">Contact Us</a></li>
+            <li><a class="footer-link" href="${prefix}pages/wishlist.html">Wishlist</a></li>
+            <li><a class="footer-link" href="${prefix}pages/cart.html">Cart</a></li>
+          </ul>
+        </div> main
 
           <a class="mobile-action-pill" href="${cartHref}">
             Cart (<span id="dd-mobile-cart-count">${cartCount}</span>)
