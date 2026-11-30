@@ -703,3 +703,73 @@ input {
   .mobile-actions-row { grid-template-columns: 1fr; }
   .mobile-actions-row #dd-mobile-search-btn { grid-column: auto; }
 }
+
+/* =========================================================
+   DRIP DROP — DARK LUXURY PURPLE THEME
+   Inspired by Umaima's Fragrance Page
+   ========================================================= */
+
+:root {
+  --dd-black: #0d0d12;
+  --dd-black-soft: #15121e;
+  --dd-lavender: #eadcff;
+  --dd-lavender-light: #1f192d;
+  --dd-lavender-muted: #f7b5d2;
+  --dd-purple: #9333ea;
+  --dd-purple-bright: #a855f7;
+  --dd-purple-deep: #6b21a8;
+  --dd-white: #ffffff;
+  --dd-text-dark: #f8f1f7;
+  --dd-text-muted: #d7caeb;
+}
+
+/* Main website background */
+body {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(147, 51, 234, 0.20), transparent 34%),
+    radial-gradient(circle at 90% 18%, rgba(247, 181, 210, 0.12), transparent 30%),
+    linear-gradient(180deg, #0d0d12 0%, #161022 52%, #0d0d12 100%);
+  color: #f8f1f7;
+}
+
+/* Shared header */
+.site-header {
+  background: #0d0d12;
+  border-bottom-color: #9333ea;
+}
+
+/* Shared footer */
+.site-footer {
+  background: #0d0d12;
+  color: #f8f1f7;
+  border-top: 1px solid rgba(247, 181, 210, 0.25);
+}
+
+/* Navigation dropdown */
+.nav-dropdown {
+  background: #15121e;
+  border-color: rgba(247, 181, 210, 0.4);
+}
+
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  background: rgba(147, 51, 234, 0.28);
+  color: #f7b5d2;
+}
+
+/* Newsletter fields */
+.newsletter-form input {
+  background: #1f192d;
+  color: #ffffff;
+  border-color: rgba(247, 181, 210, 0.4);
+}
+
+.newsletter-form input::placeholder {
+  color: #d7caeb;
+}
+
+/* Footer links */
+.footer-link:hover {
+  color: #f7b5d2;
+}
+
