@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist | Drip Drop — Wear the Vibe</title>
+  <meta name="description" content="View your saved Drip Drop streetwear favorites, remove items, or move them straight to your shopping cart.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/shop-pages.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="shop-main" id="main-content">
+    <div class="shop-container">
+      <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+        <div class="breadcrumb-trail">
+          <a class="breadcrumb-link" href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" aria-current="page">Wishlist</span>
+        </div>
+        <a class="breadcrumb-link" href="cart.html">Go to Shopping Cart &rarr;</a>
+      </nav>
+
+      <header class="shop-page-header">
+        <h1 class="section-pill-heading" id="wishlist-heading">My Wishlist</h1>
+        <p class="shop-page-subtitle">
+          Your saved Drip Drop pieces live here. Move favorites to your cart whenever you are ready to check out.
+        </p>
+      </header>
+
+      <!-- Toolbar shown when wishlist has items -->
+      <section class="shop-toolbar" id="dd-wishlist-toolbar" aria-label="Wishlist actions" hidden>
+        <div class="shop-count-pill">
+          <span class="shop-count-badge" id="dd-wishlist-count-badge">0</span>
+          <span id="dd-wishlist-count-label">Saved Items</span>
+        </div>
+
+        <div class="shop-toolbar-actions">
+          <button type="button" class="dd-btn dd-btn-primary dd-btn-sm" id="dd-move-all-btn">
+            Move All to Cart
+          </button>
+          <button type="button" class="dd-btn dd-btn-danger dd-btn-sm" id="dd-clear-wishlist-btn">
+            Clear Wishlist
+          </button>
+        </div>
+      </section>
+
+      <!-- Active header search status bar -->
+      <div class="filter-status-bar" id="dd-wishlist-filter-status" hidden aria-live="polite">
+        <span id="dd-wishlist-filter-text"></span>
+        <button type="button" class="dd-btn dd-btn-dark dd-btn-sm" id="dd-wishlist-filter-reset">Show All</button>
+      </div>
+
+      <!-- Wishlist Grid / Empty State Container -->
+      <section aria-labelledby="wishlist-heading">
+        <div id="dd-wishlist-content" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="shop-toast" id="dd-shop-toast" role="status" aria-live="polite"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/shop-store.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const store = window.DripDropStore;
+      if (!store) return;
+
+      let activeSearch = "";
+
+      const contentEl = document.getElementById("dd-wishlist-content");
+      const toolbarEl = document.getElementById("dd-wishlist-toolbar");
+      const countBadgeEl = document.getElementById("dd-wishlist-count-badge");
+      const countLabelEl = document.getElementById("dd-wishlist-count-label");
+      const moveAllBtn = document.getElementById("dd-move-all-btn");
+      const clearBtn = document.getElementById("dd-clear-wishlist-btn");
+      const filterBarEl = document.getElementById("dd-wishlist-filter-status");
+      const filterTextEl = document.getElementById("dd-wishlist-filter-text");
+      const filterResetBtn = document.getElementById("dd-wishlist-filter-reset");
+      const toastEl = document.getElementById("dd-shop-toast");
+
+      function getFallbackCrownMarkup() {
+        return `
+          <div class="product-media-fallback">
+            <svg viewBox="0 0 40 30" fill="none" aria-hidden="true">
+              <path d="M4 23L2 7L12 15L20 4L28 15L38 7L36 23H4Z"
+                    stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M6 27H34" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>Drip Drop</span>
+          </div>
+        `;
+      }
+
+      function getEmptyStateMarkup(isFilteredSearch) {
+        if (isFilteredSearch) {
+          return `
+            <div class="shop-empty-state">
+              <div class="shop-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h2 class="shop-empty-title">No matching saved items</h2>
+              <p class="shop-empty-copy">
+                Nothing in your wishlist matched "${store.escapeHtml(activeSearch)}".
+              </p>
+              <div class="shop-empty-actions">
+                <button type="button" class="dd-btn dd-btn-dark" id="dd-empty-reset-search">
+                  Show All Saved Items
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        const cartCount = store.getCartCount();
+        const cartBtn = cartCount > 0
+          ? `<a class="dd-btn dd-btn-outline" href="cart.html">View Cart (${cartCount})</a>`
+          : "";
+
+        return `
+          <div class="shop-empty-state">
+            <div class="shop-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h2 class="shop-empty-title">Your wishlist is empty</h2>
+            <p class="shop-empty-copy">
+              Save hoodies, tees, fragrances, and accessories you love so you can find them fast and move them to your cart later.
+            </p>
+            <div class="shop-empty-actions">
+              <a class="dd-btn dd-btn-primary" href="../index.html#new-arrivals">Browse New Arrivals</a>
+              ${cartBtn}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildCardMarkup(item) {
+        const safeId = store.escapeHtml(item.id);
+        const safeName = store.escapeHtml(item.name || "Drip Drop Item");
+        const safeCategory = store.escapeHtml(item.category || "");
+        const safeSubtitle = store.escapeHtml(item.subtitle || "Drip Drop signature streetwear drop");
+        const safeTag = store.escapeHtml(item.tag || "");
+        const resolvedImg = store.resolveAssetPath(item.image || "");
+
+        const tagMarkup = safeTag ? `<span class="product-tag">${safeTag}</span>` : "";
+        const categoryMarkup = safeCategory ? `<p class="product-category">${safeCategory}</p>` : "";
+        const mediaContent = resolvedImg
+          ? `<img src="${store.escapeHtml(resolvedImg)}" alt="${safeName}" loading="lazy" data-fallback-img="true">`
+          : getFallbackCrownMarkup();
+
+        return `
+          <article class="product-card" data-wishlist-id="${safeId}">
+            <div class="product-media">
+              ${tagMarkup}
+              <button type="button"
+                      class="wishlist-remove-icon-btn"
+                      data-action="remove"
+                      data-product-id="${safeId}"
+                      aria-label="Remove ${safeName} from wishlist"
+                      title="Remove from wishlist">&times;</button>
+              ${mediaContent}
+            </div>
+            <div class="product-body">
+              ${categoryMarkup}
+              <h2 class="product-title">${safeName}</h2>
+              <p class="product-meta">${safeSubtitle}</p>
+              <div class="product-price-row">
+                <span class="product-price">${store.formatPrice(item.price)}</span>
+              </div>
+              <div class="product-card-actions">
+                <button type="button"
+                        class="dd-btn dd-btn-primary dd-btn-sm"
+                        data-action="move-to-cart"
+                        data-product-id="${safeId}">
+                  Move to Cart
+                </button>
+                <button type="button"
+                        class="dd-btn dd-btn-outline dd-btn-sm"
+                        data-action="remove"
+                        data-product-id="${safeId}">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function attachImageFallbacks() {
+        if (!contentEl) return;
+
+        function replaceWithFallback(img) {
+          const mediaBox = img.parentElement;
+          if (!mediaBox) return;
+          img.remove();
+          mediaBox.insertAdjacentHTML("beforeend", getFallbackCrownMarkup());
+        }
+
+        contentEl.querySelectorAll('img[data-fallback-img="true"]').forEach(function (img) {
+          if (img.complete && img.naturalWidth === 0) {
+            replaceWithFallback(img);
+            return;
+          }
+          img.addEventListener("error", function () {
+            replaceWithFallback(img);
+          }, { once: true });
+        });
+      }
+
+      function getFilteredWishlist(items) {
+        const query = activeSearch.trim().toLowerCase();
+        if (!query) return items;
+
+        return items.filter(function (item) {
+          return (
+            String(item.name || "").toLowerCase().includes(query) ||
+            String(item.category || "").toLowerCase().includes(query) ||
+            String(item.subtitle || "").toLowerCase().includes(query) ||
+            String(item.tag || "").toLowerCase().includes(query)
+          );
+        });
+      }
+
+      function updateFilterStatus(filteredCount) {
+        if (!filterBarEl || !filterTextEl) return;
+        if (!activeSearch) {
+          filterBarEl.hidden = true;
+          return;
+        }
+        filterTextEl.textContent =
+          'Showing ' + filteredCount + ' saved item(s) for "' + activeSearch + '"';
+        filterBarEl.hidden = false;
+      }
+
+      function renderWishlist() {
+        const allItems = store.readWishlist();
+        const filteredItems = getFilteredWishlist(allItems);
+
+        if (toolbarEl) {
+          toolbarEl.hidden = allItems.length === 0;
+        }
+        if (countBadgeEl) {
+          countBadgeEl.textContent = String(allItems.length);
+        }
+        if (countLabelEl) {
+          countLabelEl.textContent = allItems.length === 1 ? "Saved Item" : "Saved Items";
+        }
+
+        updateFilterStatus(filteredItems.length);
+
+        if (!contentEl) return;
+
+        if (allItems.length === 0) {
+          contentEl.innerHTML = getEmptyStateMarkup(false);
+          return;
+        }
+
+        if (filteredItems.length === 0) {
+          contentEl.innerHTML = getEmptyStateMarkup(true);
+          const emptyResetBtn = document.getElementById("dd-empty-reset-search");
+          if (emptyResetBtn) {
+            emptyResetBtn.addEventListener("click", resetSearchFilter);
+          }
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="shop-grid">
+            ${filteredItems.map(buildCardMarkup).join("")}
+          </div>
+        `;
+        attachImageFallbacks();
+      }
+
+      function resetSearchFilter() {
+        activeSearch = "";
+        renderWishlist();
+      }
+
+      if (contentEl) {
+        contentEl.addEventListener("click", function (event) {
+          const btn = event.target.closest("button[data-action]");
+          if (!btn) return;
+
+          const action = btn.dataset.action;
+          const productId = btn.dataset.productId;
+          if (!productId) return;
+
+          if (action === "move-to-cart") {
+            const result = store.moveWishlistItemToCart(productId);
+            if (result.movedItem) {
+              store.showToast(result.movedItem.name + " moved to cart.", toastEl);
+            }
+            renderWishlist();
+          } else if (action === "remove") {
+            const current = store.readWishlist();
+            const target = current.find(function (item) {
+              return String(item.id) === String(productId);
+            });
+            store.removeFromWishlist(productId);
+            renderWishlist();
+            if (target) {
+              store.showToast(target.name + " removed from wishlist.", toastEl);
+            }
+          }
+        });
+      }
+
+      if (moveAllBtn) {
+        moveAllBtn.addEventListener("click", function () {
+          const result = store.moveAllWishlistToCart();
+          activeSearch = "";
+          renderWishlist();
+          if (result.count > 0) {
+            store.showToast(
+              "Moved " + result.count + (result.count === 1 ? " item" : " items") + " to your cart.",
+              toastEl
+            );
+          }
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          const current = store.readWishlist();
+          if (current.length === 0) return;
+          store.clearWishlist();
+          activeSearch = "";
+          renderWishlist();
+          store.showToast("Wishlist cleared.", toastEl);
+        });
+      }
+
+      if (filterResetBtn) {
+        filterResetBtn.addEventListener("click", resetSearchFilter);
+      }
+
+      document.addEventListener("dripdrop:search", function (event) {
+        const query = event.detail && event.detail.query ? event.detail.query.trim() : "";
+        if (!query) return;
+
+        event.preventDefault();
+        activeSearch = query;
+        renderWishlist();
+
+        const feedbackEl = document.getElementById("dd-search-feedback");
+        const count = getFilteredWishlist(store.readWishlist()).length;
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            count > 0
+              ? 'Found ' + count + ' saved item(s) for "' + query + '".'
+              : 'No saved wishlist items matched "' + query + '".';
+        }
+      });
+
+      window.addEventListener("storage", function (event) {
+        if (
+          event.key === store.STORAGE_KEYS.WISHLIST ||
+          event.key === store.STORAGE_KEYS.CART
+        ) {
+          renderWishlist();
+        }
+      });
+
+      renderWishlist();
+    })();
+  </script>
+</body>
+</html>
