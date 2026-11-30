@@ -2050,3 +2050,51 @@ body {
   color: #f8f1f7;
   border-color: #9333ea;
 }
+/* FIX: Product Detail readability */
+
+.detail-layout > * {
+  background: #15121e !important;
+  color: #f8f1f7 !important;
+  border-color: #9333ea !important;
+}
+
+.detail-layout h1,
+.detail-layout h2,
+.detail-layout h3,
+.detail-layout p,
+.detail-layout span,
+.detail-layout label,
+.detail-layout strong {
+  color: #f8f1f7 !important;
+}
+
+.detail-layout hr {
+  border-color: #9333ea !important;
+}
+
+.detail-layout input,
+.detail-layout select {
+  background: #1f192d !important;
+  color: #ffffff !important;
+  border-color: #9333ea !important;
+}
+/* Fix pink product badges */
+.detail-layout [class*="badge"],
+.detail-layout [class*="tag"] {
+  color: #15121e !important;
+  background-color: #f7b5d2 !important;
+}
+
+/* Keep product information readable */
+.detail-layout h1,
+.detail-layout p {
+  color: #f8f1f7 !important;
+}
+/* Product detail navigation strip */
+body:has(.detail-layout) .women-nav,
+body:has(.detail-layout) .women-subnav,
+body:has(.detail-layout) .collection-nav {
+  background: #15121e !important;
+  color: #f8f1f7 !important;
+  border-color: #9333ea !important;
+}
