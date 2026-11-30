@@ -845,12 +845,20 @@
     }, 3200);
   }
 
-  function updateWishlistIndicators() {
-    const count = getWishlist().length;
-    document.querySelectorAll("[data-wishlist-count]").forEach((el) => {
-      el.textContent = String(count);
-    });
+function updateWishlistIndicators() {
+  const count = getWishlist().length;
+
+  document.querySelectorAll("[data-wishlist-count]").forEach((el) => {
+    el.textContent = String(count);
+  });
+
+  if (
+    window.DripDropUI &&
+    typeof window.DripDropUI.updateWishlistBadge === "function"
+  ) {
+    window.DripDropUI.updateWishlistBadge();
   }
+} main
 
   function openWishlistDrawer() {
     ensureSharedOverlays();
@@ -944,80 +952,39 @@
     });
   }
 
-  /* ========================================================================
-     5. Shared Header / Footer Enhancements (Without Modifying js/main.js)
-     ======================================================================== */
-  function enhanceSharedHeaderAndFooter() {
-    // 1. Add "Women" nav item into shared header nav lists if not already present
-    const desktopNav = document.querySelector("#site-header .nav-list");
-    if (desktopNav && !desktopNav.querySelector('a[href*="women.html"]')) {
-      const li = document.createElement("li");
-      li.className = "nav-item";
-      li.innerHTML = `<a class="nav-link is-active" href="women.html" aria-current="page">Women</a>`;
-      const homeItem = desktopNav.querySelector(".nav-item");
-      if (homeItem && homeItem.nextSibling) {
-        desktopNav.insertBefore(li, homeItem.nextSibling);
-      } else {
-        desktopNav.appendChild(li);
-      }
-    }
+/* ========================================================================
+   5. Shared Header / Footer Enhancements
+   ======================================================================== */
+function enhanceSharedHeaderAndFooter() {
 
-    const mobileNav = document.querySelector("#dd-mobile-menu .mobile-nav-list");
-    if (mobileNav && !mobileNav.querySelector('a[href*="women.html"]')) {
-      const li = document.createElement("li");
-      li.innerHTML = `<a class="mobile-nav-link is-active" href="women.html" aria-current="page">Women</a>`;
-      const firstLi = mobileNav.querySelector("li");
-      if (firstLi && firstLi.nextSibling) {
-        mobileNav.insertBefore(li, firstLi.nextSibling);
-      } else {
-        mobileNav.appendChild(li);
-      }
-    }
+  // Connect the Wishlist button inside the Women subnav
+  const subnavWishBtn = document.getElementById("dd-subnav-wishlist-btn");
 
-    // 2. Add Wishlist heart button next to Cart in header actions
-    const headerActions = document.querySelector("#site-header .header-actions");
-    const cartLink = document.getElementById("dd-cart-link");
-    if (headerActions && cartLink && !document.getElementById("dd-wishlist-header-btn")) {
-      const wishBtn = document.createElement("button");
-      wishBtn.type = "button";
-      wishBtn.id = "dd-wishlist-header-btn";
-      wishBtn.className = "icon-btn desktop-only-action header-wishlist-btn";
-      wishBtn.setAttribute("aria-label", "Open wishlist");
-      wishBtn.innerHTML = `
-        <span aria-hidden="true">♡</span>
-        <span class="wishlist-badge" data-wishlist-count>${getWishlist().length}</span>
-      `;
-      wishBtn.addEventListener("click", openWishlistDrawer);
-      headerActions.insertBefore(wishBtn, cartLink);
-    }
+  if (subnavWishBtn) {
+    subnavWishBtn.addEventListener("click", openWishlistDrawer);
+  }
+}
 
-    // Also add Wishlist pill inside subnav trigger
-    const subnavWishBtn = document.getElementById("dd-subnav-wishlist-btn");
-    if (subnavWishBtn) {
-      subnavWishBtn.addEventListener("click", openWishlistDrawer);
-    }
+// Footer Women link is handled by shared main.js main
 
-    // 3. Add Women link into footer Quick Links if missing
-    const footerLinks = document.querySelector("#site-footer .footer-links");
-    if (footerLinks && !footerLinks.querySelector('a[href*="women.html"]')) {
-      const li = document.createElement("li");
-      li.innerHTML = `<a class="footer-link" href="women.html">Women's Drop</a>`;
-      footerLinks.insertBefore(li, footerLinks.children[1] || null);
-    }
+  // Footer Women link is handled by shared main.js
 
-    // 4. Auto-detect AI-generated raster images in images/ and inject required footer disclosure
-    const footerEl = document.getElementById("site-footer");
-    const aiImagePattern = /images\/.*\.(jpg|jpeg|png|webp)$/i;
-    const usesAiImages =
-      Array.from(document.images).some((img) => aiImagePattern.test(img.getAttribute("src") || "")) ||
-      WOMEN_PRODUCTS.some((p) => aiImagePattern.test(p.image));
+// 4. Auto-detect AI-generated raster images in images/ and inject required footer disclosure
+const footerEl = document.getElementById("site-footer");
+const aiImagePattern = /images\/.*\.(jpg|jpeg|png|webp)$/i;
 
-    if (footerEl && usesAiImages && !footerEl.querySelector(".footer-ai-disclosure")) {
-      const disclosure = document.createElement("p");
-      disclosure.className = "footer-ai-disclosure";
-      disclosure.textContent = AI_GENERATED_DISCLOSURE;
-      footerEl.appendChild(disclosure);
-    }
+const usesAiImages =
+  Array.from(document.images).some((img) =>
+    aiImagePattern.test(img.getAttribute("src") || "")
+  ) ||
+  WOMEN_PRODUCTS.some((p) => aiImagePattern.test(p.image));
+
+if (footerEl && usesAiImages && !footerEl.querySelector(".footer-ai-disclosure")) {
+  const disclosure = document.createElement("p");
+  disclosure.className = "footer-ai-disclosure";
+  disclosure.textContent = AI_GENERATED_DISCLOSURE;
+  footerEl.appendChild(disclosure);
+}
 
     // 5. Enhance Newsletter form with live email validation as user types
     const emailInput = document.getElementById("dd-newsletter-email");
