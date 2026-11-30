@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Cyber Bow Crop Tee in black with metallic pink cyber bow print">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7FA"/>
+      <stop offset="100%" stop-color="#F3E7F5"/>
+    </linearGradient>
+    <linearGradient id="tee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27182E"/>
+      <stop offset="55%" stop-color="#1A0F1F"/>
+      <stop offset="100%" stop-color="#120916"/>
+    </linearGradient>
+    <linearGradient id="pinkChrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE0EE"/>
+      <stop offset="45%" stop-color="#F7B5D2"/>
+      <stop offset="100%" stop-color="#D96B9D"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A0F1F" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="285" fill="#F7B5D2" opacity="0.14"/>
+  <g filter="url(#shadow)">
+    <!-- Fitted Y2K baby crop tee silhouette -->
+    <path d="M275 160 L150 235 L200 345 L265 305 L265 565 Q400 582 535 565 L535 305 L600 345 L650 235 L525 160 Q462 205 400 205 Q338 205 275 160 Z"
+          fill="url(#tee)" stroke="#0D0610" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Neck rib trim -->
+    <path d="M282 166 Q400 235 518 166" fill="none" stroke="#C9A0DC" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <!-- Sleeve pink piping -->
+    <path d="M162 246 L204 336" stroke="#F7B5D2" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <path d="M638 246 L596 336" stroke="#F7B5D2" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <!-- Metallic Cyber Bow graphic on chest -->
+    <g transform="translate(400 345)">
+      <path d="M-12 0 C-75 -62 -140 -26 -110 22 C-85 60 -28 24 -12 8 Z" fill="url(#pinkChrome)" stroke="#FFF5FA" stroke-width="2.5"/>
+      <path d="M12 0 C75 -62 140 -26 110 22 C85 60 28 24 12 8 Z" fill="url(#pinkChrome)" stroke="#FFF5FA" stroke-width="2.5"/>
+      <path d="M-10 12 L-58 98 L-28 92 L-4 20 Z" fill="url(#pinkChrome)"/>
+      <path d="M10 12 L58 98 L28 92 L4 20 Z" fill="url(#pinkChrome)"/>
+      <ellipse cx="0" cy="4" rx="18" ry="15" fill="#C9A0DC" stroke="#FFF5FA" stroke-width="2.5"/>
+      <!-- Y2K sparkles -->
+      <path d="M-135 -48 L-130 -34 L-116 -29 L-130 -24 L-135 -10 L-140 -24 L-154 -29 L-140 -34 Z" fill="#F7B5D2"/>
+      <path d="M135 -42 L139 -31 L150 -27 L139 -23 L135 -12 L131 -23 L120 -27 L131 -31 Z" fill="#C9A0DC"/>
+    </g>
+    <!-- Subtle hem stitch -->
+    <path d="M270 550 Q400 567 530 550" fill="none" stroke="#C9A0DC" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+  </g>
+</svg>

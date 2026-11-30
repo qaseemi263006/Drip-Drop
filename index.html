@@ -296,6 +296,26 @@
       background-color: var(--dd-purple);
     }
 
+    .filter-explore-link {
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--dd-radius);
+      border: 1px solid var(--dd-black);
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: var(--dd-white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter var(--dd-transition);
+    }
+
+    .filter-explore-link:hover {
+      filter: brightness(1.08);
+    }
+
+    .filter-explore-link[hidden] {
+      display: none;
+    }
+
     /* ------------------------------------------------------------------------
        New Arrivals Grid (3 Products)
        ------------------------------------------------------------------------ */
@@ -340,6 +360,32 @@
 
     .product-card:hover .product-media img {
       transform: scale(1.04);
+    }
+
+    .product-media.is-img-missing {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #251738 0%, #14111d 100%);
+      color: var(--dd-lavender);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .product-media.is-img-missing img {
+      display: none;
+    }
+
+    .product-title-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product-title-link:hover {
+      color: var(--dd-purple-deep);
+      text-decoration: underline;
     }
 
     .product-tag {
@@ -649,6 +695,7 @@
 
         <div class="filter-status-bar" id="dd-filter-status" hidden aria-live="polite">
           <span id="dd-filter-text"></span>
+          <a class="filter-explore-link" id="dd-filter-explore" href="pages/fragrances.html" hidden>Explore Fragrances Shop &rarr;</a>
           <button type="button" class="filter-reset-btn" id="dd-filter-reset">Show All</button>
         </div>
 
@@ -703,6 +750,44 @@
           price: 1799,
           image: "images/product-cap.jpg",
           alt: "Matte black Drip Drop snapback cap featuring a white embroidered crown emblem"
+        },
+        {
+          id: "frag-velvet-lavender",
+          name: "Velvet Lavender Mist",
+          category: "Fragrances",
+          categories: ["Fragrances"],
+          tag: "Best Seller",
+          subtitle: "Floral Woody · 100ml EDP",
+          price: 4800,
+          image: "Perfume_images/image4.jpg",
+          alt: "Velvet Lavender Mist eau de parfum bottle",
+          href: "pages/women-fragrances.html",
+        },
+        {
+          id: "frag-noir-crown-oud",
+          name: "Noir Crown Oud",
+          category: "Fragrances",
+          categories: ["Fragrances"],
+          tag: "Best Seller",
+          subtitle: "Woody Oriental · 100ml EDP",
+          price: 5800,
+          image: "Perfume_images/image10.jpg",
+          alt: "Noir Crown Oud men's perfume bottle",
+          href: "pages/men-fragrances.html",
+          defaultVisible: false
+        },
+        {
+          id: "frag-midnight-drip",
+          name: "Midnight Drip Elixir",
+          category: "Fragrances",
+          categories: ["Fragrances"],
+          tag: "Best Seller",
+          subtitle: "Unisex Amber Floral · 100ml EDP",
+          price: 5600,
+          image: "Perfume_images/image6.jpg",
+          alt: "Midnight Drip Elixir unisex fragrance bottle",
+          href: "pages/women-fragrances.html",
+          defaultVisible: false
         }
       ];
 
@@ -713,6 +798,7 @@
       const gridEl = document.getElementById("dd-arrivals-grid");
       const filterBarEl = document.getElementById("dd-filter-status");
       const filterTextEl = document.getElementById("dd-filter-text");
+      const filterExploreEl = document.getElementById("dd-filter-explore");
       const filterResetBtn = document.getElementById("dd-filter-reset");
       const toastEl = document.getElementById("dd-cart-toast");
       const categoryButtons = document.querySelectorAll(".category-card");
@@ -784,6 +870,9 @@
 
       function getFilteredProducts() {
         return NEW_ARRIVALS.filter(function (product) {
+          if (!activeCategory && !activeSearch && product.defaultVisible === false) {
+            return false;
+          }
           const matchesCategory = !activeCategory || product.categories.includes(activeCategory);
           const query = activeSearch.toLowerCase();
           const matchesSearch =
@@ -802,6 +891,7 @@
 
         if (!activeCategory && !activeSearch) {
           filterBarEl.hidden = true;
+          if (filterExploreEl) filterExploreEl.hidden = true;
           return;
         }
 
@@ -811,6 +901,9 @@
 
         filterTextEl.textContent =
           "Showing " + filteredCount + " item(s) (" + parts.join(" · ") + ")";
+        if (filterExploreEl) {
+          filterExploreEl.hidden = activeCategory !== "Fragrances";
+        }
         filterBarEl.hidden = false;
       }
 
@@ -839,14 +932,21 @@
 
         gridEl.innerHTML = products
           .map(function (product) {
+            const titleMarkup = product.href
+              ? `<a class="product-title-link" href="${product.href}">${product.name}</a>`
+              : product.name;
+            const mediaContent = `
+              <span class="product-tag">${product.tag}</span>
+              <img src="${product.image}" alt="${product.alt}" loading="lazy">
+            `;
+            const mediaMarkup = product.href
+              ? `<a class="product-media" href="${product.href}">${mediaContent}</a>`
+              : `<div class="product-media">${mediaContent}</div>`;
             return `
               <article class="product-card">
-                <div class="product-media">
-                  <span class="product-tag">${product.tag}</span>
-                  <img src="${product.image}" alt="${product.alt}" loading="lazy">
-                </div>
+                ${mediaMarkup}
                 <div class="product-body">
-                  <h3 class="product-title">${product.name}</h3>
+                  <h3 class="product-title">${titleMarkup}</h3>
                   <p class="product-meta">${product.subtitle}</p>
                   <div class="product-footer">
                     <span class="product-price">${formatPrice(product.price)}</span>
@@ -859,6 +959,18 @@
             `;
           })
           .join("");
+
+        gridEl.querySelectorAll(".product-media img").forEach(function (img) {
+          img.addEventListener("error", function () {
+            const mediaBox = img.closest(".product-media");
+            if (mediaBox && !mediaBox.classList.contains("is-img-missing")) {
+              mediaBox.classList.add("is-img-missing");
+              const fallback = document.createElement("span");
+              fallback.textContent = img.getAttribute("alt") || "Product image";
+              mediaBox.appendChild(fallback);
+            }
+          });
+        });
 
         gridEl.querySelectorAll(".add-cart-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {

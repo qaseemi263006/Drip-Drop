@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Crown Ribbed Crew Socks 2-Pack in black and lavender with purple crown stripes">
+  <defs>
+    <linearGradient id="bgSocks" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6efff"/>
+      <stop offset="100%" stop-color="#eadcff"/>
+    </linearGradient>
+    <filter id="shadowSocks" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0d0d12" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgSocks)"/>
+  <circle cx="400" cy="410" r="275" fill="#9333ea" opacity="0.14"/>
+  <g filter="url(#shadowSocks)">
+    <!-- Back Lavender Sock -->
+    <g transform="translate(80 -18)">
+      <path d="M360 190 H485 V480 C485 520 510 545 565 565 C610 582 622 630 582 652 C540 674 445 642 395 595 C365 565 360 520 360 475 Z" fill="#eadcff" stroke="#0d0d12" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="363" y="230" width="119" height="16" fill="#9333ea"/>
+      <rect x="363" y="260" width="119" height="16" fill="#0d0d12"/>
+      <path d="M396 340 L392 315 L410 328 L422 308 L434 328 L452 315 L448 340 Z" fill="#6b21a8"/>
+    </g>
+    <!-- Front Black Sock -->
+    <g transform="translate(-85 20)">
+      <path d="M270 190 H395 V480 C395 520 420 545 475 565 C520 582 532 630 492 652 C450 674 355 642 305 595 C275 565 270 520 270 475 Z" fill="#0d0d12" stroke="#0d0d12" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="273" y="230" width="119" height="16" fill="#a855f7"/>
+      <rect x="273" y="260" width="119" height="16" fill="#eadcff"/>
+      <!-- Heel accent -->
+      <path d="M273 485 Q325 510 325 565 Q280 545 273 485 Z" fill="#2b1942"/>
+      <!-- Crown stitch -->
+      <path d="M306 340 L302 315 L320 328 L332 308 L344 328 L362 315 L358 340 Z" fill="#eadcff"/>
+    </g>
+  </g>
+</svg>

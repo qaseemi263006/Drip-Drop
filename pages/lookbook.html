@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lookbook &amp; Outfit Builder | Drip Drop Women</title>
+  <meta name="description" content="Style the Vibe with Drip Drop Women's Lookbook and interactive 15% off Outfit Bundle Builder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/women.css">
+</head>
+<body class="women-theme">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="announcement-bar" role="region" aria-label="Store promotion">
+      ✦ Free Shipping on Orders Over <strong>Rs. 500</strong> ✦ Build Any 3-Piece Outfit for <strong>15% OFF</strong>
+    </div>
+
+    <nav class="women-subnav" aria-label="Women's section navigation">
+      <div class="women-subnav-inner">
+        <div class="women-subnav-links">
+          <a class="subnav-pill" href="women.html">Women's Drop</a>
+          <a class="subnav-pill" href="product-detail.html">Product Detail &amp; Fit Guide</a>
+          <a class="subnav-pill is-active" href="lookbook.html" aria-current="page">Lookbook &amp; Outfit Builder</a>
+        </div>
+        <div class="women-subnav-utils">
+          <button type="button" class="wishlist-pill-btn" id="dd-subnav-wishlist-btn">
+            <span>♡ Wishlist</span>
+            <span class="wishlist-count-pill" data-wishlist-count>0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="lookbook-hero" aria-labelledby="lookbook-hero-heading">
+      <div class="women-container">
+        <span class="hero-eyebrow">Editorial Street Styling · 15% Bundle Savings</span>
+        <h1 class="graffiti-title" id="lookbook-hero-heading">STYLE THE VIBE: WOMEN'S LOOKBOOK</h1>
+        <p class="women-hero-lead">
+          Explore curated Drip Drop street fits or mix your own Top, Bottom, and Accessory below for an automatic 15% bundle discount.
+        </p>
+      </div>
+    </section>
+
+    <section class="lookbook-section" aria-labelledby="curated-looks-heading">
+      <div class="women-container">
+        <div class="section-heading-row">
+          <h2 class="graffiti-title" id="curated-looks-heading">CURATED STREET OUTFITS</h2>
+          <a class="btn-outline-dd" href="women.html">Browse Individual Pieces</a>
+        </div>
+
+        <div class="lookbook-grid" id="lookbook-grid"></div>
+
+        <!-- Interactive Outfit Bundle Builder -->
+        <section class="bundle-builder-card" aria-labelledby="bundle-builder-heading">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="graffiti-title" id="bundle-builder-heading">INTERACTIVE OUTFIT BUNDLE BUILDER</h2>
+              <p>Pick 1 Top + 1 Bottom + 1 Accessory — 15% bundle discount updates live.</p>
+            </div>
+          </div>
+
+          <form class="builder-grid" id="outfit-builder-form">
+            <div class="builder-selectors">
+              <!-- Top Selector -->
+              <div class="builder-slot">
+                <img class="builder-slot-thumb" id="builder-top-thumb" src="../images/women-grafitti-hoodie.jpg" alt="Selected top preview">
+                <div class="builder-slot-controls">
+                  <div class="builder-slot-header">
+                    <label for="builder-top-select">1. Choose Your Top</label>
+                    <span class="builder-slot-price" id="builder-top-price">Rs. 3,799</span>
+                  </div>
+                  <select class="builder-select" id="builder-top-select"></select>
+                  <div class="builder-size-row">
+                    <span><label for="builder-top-size">Top Size:</label></span>
+                    <select class="dd-select" id="builder-top-size">
+                      <option value="XS">XS</option>
+                      <option value="S">S</option>
+                      <option value="M" selected>M</option>
+                      <option value="L">L</option>
+                      <option value="XL">XL</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Selector -->
+              <div class="builder-slot">
+                <img class="builder-slot-thumb" id="builder-bottom-thumb" src="../images/women-parachute-cargos.jpg" alt="Selected bottom preview">
+                <div class="builder-slot-controls">
+                  <div class="builder-slot-header">
+                    <label for="builder-bottom-select">2. Choose Your Bottom</label>
+                    <span class="builder-slot-price" id="builder-bottom-price">Rs. 3,899</span>
+                  </div>
+                  <select class="builder-select" id="builder-bottom-select"></select>
+                  <div class="builder-size-row">
+                    <span><label for="builder-bottom-size">Bottom Size:</label></span>
+                    <select class="dd-select" id="builder-bottom-size">
+                      <option value="XS">XS</option>
+                      <option value="S">S</option>
+                      <option value="M" selected>M</option>
+                      <option value="L">L</option>
+                      <option value="XL">XL</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accessory Selector -->
+              <div class="builder-slot">
+                <img class="builder-slot-thumb" id="builder-accessory-thumb" src="../images/women-crown-beanie.jpg" alt="Selected accessory preview">
+                <div class="builder-slot-controls">
+                  <div class="builder-slot-header">
+                    <label for="builder-accessory-select">3. Choose Your Accessory</label>
+                    <span class="builder-slot-price" id="builder-accessory-price">Rs. 1,299</span>
+                  </div>
+                  <select class="builder-select" id="builder-accessory-select"></select>
+                  <div class="builder-size-row">
+                    <span>Fit: One Size (Included)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="builder-summary-panel" aria-live="polite">
+              <span class="bundle-badge">3-Piece Drop Bundle · 15% OFF</span>
+              <h3 class="graffiti-title">YOUR OUTFIT TOTAL</h3>
+
+              <div class="bundle-breakdown">
+                <div class="bundle-row">
+                  <span>Original Combined Price</span>
+                  <span id="bundle-original-price">Rs. 8,997</span>
+                </div>
+                <div class="bundle-row is-savings">
+                  <span>Bundle Savings (15%)</span>
+                  <span id="bundle-savings-amount">-Rs. 1,350 (15% OFF)</span>
+                </div>
+                <div class="bundle-row is-final">
+                  <span>Final Bundle Price</span>
+                  <span id="bundle-final-price">Rs. 7,647</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-pink-dd detail-add-btn">
+                Add Full Outfit Bundle to Bag
+              </button>
+            </aside>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/women.js"></script>
+</body>
+</html>

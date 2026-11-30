@@ -845,7 +845,7 @@
     }, 3200);
   }
 
- function updateWishlistIndicators() {
+function updateWishlistIndicators() {
   const count = getWishlist().length;
 
   document.querySelectorAll("[data-wishlist-count]").forEach((el) => {
@@ -858,7 +858,7 @@
   ) {
     window.DripDropUI.updateWishlistBadge();
   }
-}
+} main
 
   function openWishlistDrawer() {
     ensureSharedOverlays();
@@ -952,39 +952,39 @@
     });
   }
 
-  /* ========================================================================
-     5. Shared Header / Footer Enhancements (Without Modifying js/main.js)
-     ======================================================================== */
-  function enhanceSharedHeaderAndFooter() {
-    // 1. Add "Women" nav item into shared header nav lists if not already present
+/* ========================================================================
+   5. Shared Header / Footer Enhancements
+   ======================================================================== */
+function enhanceSharedHeaderAndFooter() {
 
-      // Also add Wishlist pill inside subnav trigger
-    const subnavWishBtn = document.getElementById("dd-subnav-wishlist-btn");
-    if (subnavWishBtn) {
-      subnavWishBtn.addEventListener("click", openWishlistDrawer);
-    }
+  // Connect the Wishlist button inside the Women subnav
+  const subnavWishBtn = document.getElementById("dd-subnav-wishlist-btn");
 
-// 3. Add Women link into footer Quick Links if missing
-const footerLinks = document.querySelector("#site-footer .footer-links");
-if (footerLinks && !footerLinks.querySelector('a[href*="women.html"]')) {
-  const li = document.createElement("li");
-  li.innerHTML = `<a class="footer-link" href="women.html">Women's Drop</a>`;
-  footerLinks.insertBefore(li, footerLinks.children[1] || null);
+  if (subnavWishBtn) {
+    subnavWishBtn.addEventListener("click", openWishlistDrawer);
+  }
 }
 
-    // 4. Auto-detect AI-generated raster images in images/ and inject required footer disclosure
-    const footerEl = document.getElementById("site-footer");
-    const aiImagePattern = /images\/.*\.(jpg|jpeg|png|webp)$/i;
-    const usesAiImages =
-      Array.from(document.images).some((img) => aiImagePattern.test(img.getAttribute("src") || "")) ||
-      WOMEN_PRODUCTS.some((p) => aiImagePattern.test(p.image));
+// Footer Women link is handled by shared main.js main
 
-    if (footerEl && usesAiImages && !footerEl.querySelector(".footer-ai-disclosure")) {
-      const disclosure = document.createElement("p");
-      disclosure.className = "footer-ai-disclosure";
-      disclosure.textContent = AI_GENERATED_DISCLOSURE;
-      footerEl.appendChild(disclosure);
-    }
+  // Footer Women link is handled by shared main.js
+
+// 4. Auto-detect AI-generated raster images in images/ and inject required footer disclosure
+const footerEl = document.getElementById("site-footer");
+const aiImagePattern = /images\/.*\.(jpg|jpeg|png|webp)$/i;
+
+const usesAiImages =
+  Array.from(document.images).some((img) =>
+    aiImagePattern.test(img.getAttribute("src") || "")
+  ) ||
+  WOMEN_PRODUCTS.some((p) => aiImagePattern.test(p.image));
+
+if (footerEl && usesAiImages && !footerEl.querySelector(".footer-ai-disclosure")) {
+  const disclosure = document.createElement("p");
+  disclosure.className = "footer-ai-disclosure";
+  disclosure.textContent = AI_GENERATED_DISCLOSURE;
+  footerEl.appendChild(disclosure);
+}
 
     // 5. Enhance Newsletter form with live email validation as user types
     const emailInput = document.getElementById("dd-newsletter-email");

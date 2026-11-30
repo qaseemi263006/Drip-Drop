@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-base-path="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail &amp; Fit Guide | Drip Drop Women</title>
+  <meta name="description" content="Explore Drip Drop Women's product gallery, fit guide, fabric breakdown, promo code discount, and add to bag.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/women.css">
+</head>
+<body class="women-theme">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="announcement-bar" role="region" aria-label="Store promotion">
+      ✦ Free Shipping on Orders Over <strong>Rs. 500</strong> ✦ Try Promo Code <strong>DRIP15</strong> for 15% Off
+    </div>
+
+    <nav class="women-subnav" aria-label="Women's section navigation">
+      <div class="women-subnav-inner">
+        <div class="women-subnav-links">
+          <a class="subnav-pill" href="women.html">Women's Drop</a>
+          <a class="subnav-pill is-active" href="product-detail.html" aria-current="page">Product Detail &amp; Fit Guide</a>
+          <a class="subnav-pill" href="lookbook.html">Lookbook &amp; Outfit Builder</a>
+        </div>
+        <div class="women-subnav-utils">
+          <button type="button" class="wishlist-pill-btn" id="dd-subnav-wishlist-btn">
+            <span>♡ Wishlist</span>
+            <span class="wishlist-count-pill" data-wishlist-count>0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="detail-section" id="product-detail-root" aria-labelledby="detail-title">
+      <div class="women-container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="women.html">Women's Drop</a>
+          <span aria-hidden="true">/</span>
+          <span id="detail-breadcrumb-name">Grafitti Hoodie</span>
+        </nav>
+
+        <div class="detail-layout">
+          <!-- Interactive Product Image Gallery -->
+          <div class="detail-gallery">
+            <div class="gallery-main-frame">
+              <img id="detail-main-img" src="../images/women-grafitti-hoodie.jpg" alt="Drip Drop Women's streetwear product preview">
+              <span class="gallery-view-caption" id="detail-view-caption">Front Studio</span>
+            </div>
+            <div class="gallery-thumbs" id="detail-thumbs" role="group" aria-label="Product gallery thumbnails"></div>
+          </div>
+
+          <!-- 4-State Vertical Prototype Purchase Panel -->
+          <div class="detail-panel">
+            <div class="detail-header-row">
+              <div>
+                <span class="detail-badge" id="detail-badge">FEATURED DROP</span>
+                <h1 class="graffiti-title detail-title" id="detail-title">Grafitti Hoodie</h1>
+              </div>
+              <button type="button"
+                      class="detail-wishlist-btn"
+                      id="detail-wishlist-btn"
+                      aria-pressed="false"
+                      aria-label="Save item to wishlist">
+                ♡ Save
+              </button>
+            </div>
+
+            <div class="detail-price-block">
+              <span class="detail-price-current" id="detail-price-current">Rs. 3,799</span>
+              <span class="detail-price-original" id="detail-price-original" hidden>Rs. 3,799</span>
+              <span class="detail-discount-pill" id="detail-discount-pill" hidden>DRIP15 (-15%)</span>
+            </div>
+
+            <p class="detail-short-desc" id="detail-short-desc"></p>
+
+            <!-- State 1 & 2: Size Selection -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span class="control-label">Select Size (XS–XL)</span>
+                <span class="size-hint">Required before adding to bag</span>
+              </div>
+              <div class="size-grid" id="detail-size-grid" role="group" aria-label="Choose product size"></div>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span class="control-label">Quantity</span>
+                <span class="size-hint">Minimum 1 item</span>
+              </div>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" id="detail-qty-minus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value" id="detail-qty-value" aria-live="polite">1</span>
+                <button type="button" class="qty-btn" id="detail-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <!-- State 3: Promo Code Calculation -->
+            <div class="promo-box">
+              <div class="control-label-row">
+                <label class="control-label" for="detail-promo-input">Have a Promo Code?</label>
+                <span class="size-hint">Try <strong>DRIP15</strong></span>
+              </div>
+              <div class="promo-input-row">
+                <input class="promo-input"
+                       id="detail-promo-input"
+                       type="text"
+                       placeholder="Enter code (e.g. DRIP15)"
+                       autocomplete="off">
+                <button type="button" class="promo-apply-btn" id="detail-promo-apply">Apply</button>
+              </div>
+              <p class="promo-feedback" id="detail-promo-feedback" role="alert" aria-live="polite" hidden></p>
+            </div>
+
+            <!-- Live Price Summary -->
+            <div class="detail-summary-box" aria-live="polite">
+              <div class="summary-line">
+                <span>Item Subtotal</span>
+                <span id="detail-summary-subtotal">Rs. 3,799</span>
+              </div>
+              <div class="summary-line is-discount" id="detail-summary-discount-row" hidden>
+                <span>Promo Discount</span>
+                <span id="detail-summary-discount">-Rs. 0</span>
+              </div>
+              <div class="summary-line is-total">
+                <span>Total Price</span>
+                <span id="detail-summary-total">Rs. 3,799</span>
+              </div>
+            </div>
+
+            <!-- State 4: Add to Bag Action -->
+            <button type="button" class="btn-pink-dd detail-add-btn" id="detail-add-to-bag-btn">
+              Add to Bag
+            </button>
+
+            <div class="product-switcher-strip">
+              <p>Switch Women's Drop Piece:</p>
+              <div class="switcher-chips" id="detail-switcher-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tabs: Description & Fabric, Size Chart (cm/inches), Customer Reviews -->
+        <section class="detail-tabs-card" aria-label="Product specifications, fit guide, and reviews">
+          <div class="tabs-header" role="tablist" aria-label="Product details tabs">
+            <button type="button"
+                    class="tab-btn"
+                    role="tab"
+                    id="tab-btn-desc"
+                    aria-selected="true"
+                    aria-controls="tab-panel-desc"
+                    data-tab-target="desc">
+              Description &amp; Fabric
+            </button>
+            <button type="button"
+                    class="tab-btn"
+                    role="tab"
+                    id="tab-btn-size"
+                    aria-selected="false"
+                    aria-controls="tab-panel-size"
+                    data-tab-target="size">
+              Size Chart (cm/inches)
+            </button>
+            <button type="button"
+                    class="tab-btn"
+                    role="tab"
+                    id="tab-btn-reviews"
+                    aria-selected="false"
+                    aria-controls="tab-panel-reviews"
+                    data-tab-target="reviews">
+              Customer Reviews
+            </button>
+          </div>
+
+          <div class="tab-panel" id="tab-panel-desc" role="tabpanel" aria-labelledby="tab-btn-desc" data-tab-panel="desc">
+            <p id="tab-desc-text"></p>
+            <div class="fabric-grid">
+              <div class="fabric-stat">
+                <strong>Fabric &amp; Weight</strong>
+                <span id="tab-fabric-val"></span>
+              </div>
+              <div class="fabric-stat">
+                <strong>Fit Guide</strong>
+                <span id="tab-fit-val"></span>
+              </div>
+              <div class="fabric-stat">
+                <strong>Care Instructions</strong>
+                <span id="tab-care-val"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-panel-size" role="tabpanel" aria-labelledby="tab-btn-size" data-tab-panel="size" hidden>
+            <div class="size-unit-toggle">
+              <p><strong>Women's Streetwear Fit Guide</strong> — Relaxed drop-shoulder proportions.</p>
+              <div class="unit-switch" role="group" aria-label="Toggle size chart units">
+                <button type="button" class="unit-btn is-active" data-size-unit="cm">cm</button>
+                <button type="button" class="unit-btn" data-size-unit="in">inches</button>
+              </div>
+            </div>
+            <div class="size-table-wrap">
+              <table class="size-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Size</th>
+                    <th scope="col">Chest</th>
+                    <th scope="col">Waist</th>
+                    <th scope="col">Garment Length</th>
+                  </tr>
+                </thead>
+                <tbody id="size-chart-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-panel-reviews" role="tabpanel" aria-labelledby="tab-btn-reviews" data-tab-panel="reviews" hidden>
+            <div class="reviews-list" id="tab-reviews-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/women.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/product-detail-addons.js"></script>
+</body>
+</html>
